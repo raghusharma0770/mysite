@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Scale Your Solar Business Without Limits</title>
+  <style>
+    /* Google Fonts */
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap');
+
+    /* CSS Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #010803;
+      color: #ffffff;
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* Ambient Space Background & Glowing Layers */
+    .bg-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+      background: radial-gradient(circle at 50% 50%, #031c0d 0%, #010803 100%);
+    }
+
+    /* Moving Solar Glows */
+    .bg-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .bg-glow-1 {
+      top: -10%;
+      left: -10%;
+      width: 60vw;
+      height: 60vw;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 70%);
+      animation: driftGlow 25s ease-in-out infinite alternate;
+    }
+
+    .bg-glow-2 {
+      bottom: -15%;
+      right: -10%;
+      width: 70vw;
+      height: 70vw;
+      background: radial-gradient(circle, rgba(137, 242, 34, 0.12) 0%, transparent 70%);
+      animation: driftGlow 30s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes driftGlow {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(10vw, 5vh) scale(1.1); }
+    }
+
+    /* Dynamic SVG Waves */
+    .bg-waves {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.75;
+      transform-origin: center;
+      animation: pulseWaves 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseWaves {
+      0% { transform: scale(1) rotate(0deg); opacity: 0.7; }
+      50% { transform: scale(1.05) rotate(1deg); opacity: 0.85; }
+      100% { transform: scale(1) rotate(-0.5deg); opacity: 0.7; }
+    }
+
+    /* Particle / Bubble Styling */
+    .bubbles-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, rgba(200, 255, 100, 0.3) 0%, rgba(16, 185, 129, 0.22) 40%, rgba(4, 35, 13, 0.75) 85%, rgba(0, 0, 0, 0.95) 100%);
+      box-shadow: inset -4px -4px 12px rgba(0,0,0,0.9), inset 4px 4px 12px rgba(255,255,255,0.2), 0 0 20px rgba(137, 242, 34, 0.1);
+    }
+
+    .bubble::after {
+      content: '';
+      position: absolute;
+      top: 15%;
+      left: 15%;
+      width: 22%;
+      height: 22%;
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 50%;
+      filter: blur(0.5px);
+    }
+
+    .deep-glow {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(137, 242, 34, 0.08) 0%, rgba(16, 185, 129, 0.02) 60%, transparent 80%);
+      filter: blur(40px);
+    }
+
+    @keyframes floatBubble {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+      50% { transform: translate(calc(var(--dx) * 0.5), calc(var(--dy) * 0.5)) scale(1.08) rotate(180deg); }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1) rotate(360deg); }
+    }
+
+    /* Main Content Wrapper */
+    .main-wrapper {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      width: 100vw;
+      height: 100vh;
+      padding: 4vh 20px;
+      box-sizing: border-box;
+      z-index: 10;
+    }
+
+    /* Header Styling */
+    .header-section {
+      text-align: center;
+      z-index: 11;
+      pointer-events: none;
+    }
+
+    .header-section h1 {
+      font-size: 2.3rem;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+
+    .header-section .scale-text {
+      color: #ffffff;
+      display: block;
+    }
+
+    .header-section .solar-text {
+      color: #b1ff13;
+      font-weight: 800;
+      display: block;
+      font-size: 2.7rem;
+      text-shadow: 0 0 20px rgba(177, 255, 19, 0.35);
+      margin: 2px 0;
+    }
+
+    .header-section .limits-text {
+      color: #ffffff;
+      display: block;
+    }
+
+    /* Hexagon Ring Container - Perfectly Centered Grid Space */
+    .hexagon-cluster {
+      position: relative;
+      width: 460px;
+      height: 460px;
+      margin: auto 0;
+      transform: scale(var(--cluster-scale, 1));
+      transform-origin: center center;
+      transition: transform 0.15s ease-out;
+      z-index: 12;
+    }
+
+    /* Individual Hexagon Card Rules */
+    .hex-card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 150px;
+      height: 173px;
+      transform: translate(-50%, -50%) translate(var(--tx), var(--ty));
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.16)) drop-shadow(0 4px 10px rgba(16, 185, 129, 0.04));
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+    }
+
+    .hex-card:not(.center-core):hover {
+      transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(1.06);
+      filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.22)) drop-shadow(0 8px 24px rgba(137, 242, 34, 0.15));
+      cursor: pointer;
+    }
+
+    .hex-bg {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+
+    .hex-content {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      text-align: center;
+      box-sizing: border-box;
+      pointer-events: none;
+    }
+
+    /* Icon Containers */
+    .icon-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      margin-bottom: 7px;
+      color: #0e8f41;
+    }
+
+    .hex-icon {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Card Typography */
+    .hex-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0d1a10;
+      margin-bottom: 2px;
+      letter-spacing: -0.01em;
+    }
+
+    .hex-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: #0e8f41;
+      letter-spacing: 0.01em;
+    }
+
+    /* Center Infinity Core Hexagon - Mathematically Centered */
+    .hex-card.center-core {
+      width: 96px;
+      height: 111px;
+      filter: drop-shadow(0 0 24px rgba(177, 255, 19, 0.6)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.5));
+      animation: corePulse 4s ease-in-out infinite;
+    }
+
+    /* Glowing aura underneath the center core to fill the symmetrical gaps */
+    .hex-card.center-core::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 135%;
+      height: 135%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(177, 255, 19, 0.45) 0%, transparent 70%);
+      z-index: -1;
+      filter: blur(14px);
+      pointer-events: none;
+    }
+
+    @keyframes corePulse {
+      0%, 100% { transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(1); }
+      50% { transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(1.04); }
+    }
+
+    .infinity-icon {
+      width: 40px;
+      height: 40px;
+      color: #ffffff;
+      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.95));
+    }
+
+    /* Footer / Pill Navigation */
+    .footer-section {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      z-index: 11;
+      pointer-events: none;
+    }
+
+    .unlimited-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: rgba(3, 20, 8, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(177, 255, 19, 0.35);
+      border-radius: 50px;
+      padding: 11px 32px;
+      box-shadow: 0 0 24px rgba(177, 255, 19, 0.12), inset 0 0 10px rgba(177, 255, 19, 0.06);
+      max-width: 90vw;
+    }
+
+    .pill-text {
+      font-weight: 700;
+      font-size: 14.5px;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .pill-text .highlight {
+      color: #b1ff13;
+      text-shadow: 0 0 12px rgba(177, 255, 19, 0.45);
+    }
+
+    .sparkles-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .star-icon {
+      width: 13px;
+      height: 13px;
+      filter: drop-shadow(0 0 3px rgba(177, 255, 19, 0.8));
+    }
+
+    .star-icon.sub {
+      width: 8px;
+      height: 8px;
+      opacity: 0.75;
+    }
+
+    .pill-infinity {
+      font-size: 18px;
+      color: #b1ff13;
+      font-weight: 700;
+      margin: 0 2px;
+      line-height: 1;
+    }
+
+    /* Adaptive Responsive Layout Rules for Ultra Tiny Displays */
+    @media (max-width: 370px) {
+      .header-section h1 { font-size: 1.9rem; }
+      .header-section .solar-text { font-size: 2.2rem; }
+      .unlimited-pill { padding: 8px 20px; gap: 8px; }
+      .pill-text { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Environment -->
+  <div class="bg-container">
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    
+    <!-- Organic Space Lines & Waves -->
+    <svg class="bg-waves" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#b1ff13" stop-opacity="0.18" />
+          <stop offset="50%" stop-color="#10b981" stop-opacity="0.08" />
+          <stop offset="100%" stop-color="#021408" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="waveGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#b1ff13" stop-opacity="0.12" />
+          <stop offset="60%" stop-color="#042f1a" stop-opacity="0.05" />
+          <stop offset="100%" stop-color="#010803" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <path d="M-150,150 Q200,50 350,350 T850,200 T1300,650 T1600,300" stroke="url(#waveGrad1)" stroke-width="60" stroke-linecap="round" />
+      <path d="M-50,650 Q300,500 650,750 T1200,450 T1550,800" stroke="url(#waveGrad2)" stroke-width="80" stroke-linecap="round" />
+    </svg>
+
+    <!-- Translucent floating bubbles container -->
+    <div class="bubbles-container" id="bubbles-container"></div>
+  </div>
+
+  <!-- Foreground Application Layout -->
+  <div class="main-wrapper">
+    
+    <!-- Title and Header Text -->
+    <div class="header-section">
+      <h1>
+        <span class="scale-text">Scale Your</span>
+        <span class="solar-text">Solar Business</span>
+        <span class="limits-text">Without Limits</span>
+      </h1>
+    </div>
+
+    <!-- Symmetrically Balanced Honeycomb Rings (Perfect Pentagonal Offsets) -->
+    <div class="hexagon-cluster">
+      
+      <!-- Top Hexagon (Contacts) -->
+      <div class="hex-card" style="--tx: 0px; --ty: -146px;">
+        <svg class="hex-bg" viewBox="0 0 160 185">
+          <defs>
+            <linearGradient id="whiteGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="100%" stop-color="#f5faf5" />
+            </linearGradient>
+          </defs>
+          <path d="M 74 9.5 A 12 12 0 0 1 86 9.5 L 148 45.3 A 12 12 0 0 1 154 55.7 L 154 129.3 A 12 12 0 0 1 148 139.7 L 86 175.5 A 12 12 0 0 1 74 175.5 L 12 139.7 A 12 12 0 0 1 6 129.3 L 6 55.7 A 12 12 0 0 1 12 45.3 Z" fill="url(#whiteGrad)" stroke="rgba(0,0,0,0.02)" stroke-width="1.5" />
+        </svg>
+        <div class="hex-content">
+          <div class="icon-container">
+            <svg class="hex-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </div>
+          <div class="hex-title">Contacts</div>
+          <div class="hex-sub">Unlimited</div>
+        </div>
+      </div>
+
+      <!-- Middle Left Hexagon (Messages) -->
+      <div class="hex-card" style="--tx: -139px; --ty: -45px;">
+        <svg class="hex-bg" viewBox="0 0 160 185">
+          <path d="M 74 9.5 A 12 12 0 0 1 86 9.5 L 148 45.3 A 12 12 0 0 1 154 55.7 L 154 129.3 A 12 12 0 0 1 148 139.7 L 86 175.5 A 12 12 0 0 1 74 175.5 L 12 139.7 A 12 12 0 0 1 6 129.3 L 6 55.7 A 12 12 0 0 1 12 45.3 Z" fill="url(#whiteGrad)" stroke="rgba(0,0,0,0.02)" stroke-width="1.5" />
+        </svg>
+        <div class="hex-content">
+          <div class="icon-container">
+            <svg class="hex-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              <circle cx="9" cy="10" r="1" fill="currentColor"></circle>
+              <circle cx="13" cy="10" r="1" fill="currentColor"></circle>
+              <circle cx="17" cy="10" r="1" fill="currentColor"></circle>
+            </svg>
+          </div>
+          <div class="hex-title">Messages</div>
+          <div class="hex-sub">Unlimited</div>
+        </div>
+      </div>
+
+      <!-- Middle Right Hexagon (Lead Storage) -->
+      <div class="hex-card" style="--tx: 139px; --ty: -45px;">
+        <svg class="hex-bg" viewBox="0 0 160 185">
+          <path d="M 74 9.5 A 12 12 0 0 1 86 9.5 L 148 45.3 A 12 12 0 0 1 154 55.7 L 154 129.3 A 12 12 0 0 1 148 139.7 L 86 175.5 A 12 12 0 0 1 74 175.5 L 12 139.7 A 12 12 0 0 1 6 129.3 L 6 55.7 A 12 12 0 0 1 12 45.3 Z" fill="url(#whiteGrad)" stroke="rgba(0,0,0,0.02)" stroke-width="1.5" />
+        </svg>
+        <div class="hex-content">
+          <div class="icon-container">
+            <svg class="hex-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+              <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path>
+            </svg>
+          </div>
+          <div class="hex-title">Lead Storage</div>
+          <div class="hex-sub">Unlimited</div>
+        </div>
+      </div>
+
+      <!-- Bottom Left Hexagon (Integrations) -->
+      <div class="hex-card" style="--tx: -86px; --ty: 118px;">
+        <svg class="hex-bg" viewBox="0 0 160 185">
+          <path d="M 74 9.5 A 12 12 0 0 1 86 9.5 L 148 45.3 A 12 12 0 0 1 154 55.7 L 154 129.3 A 12 12 0 0 1 148 139.7 L 86 175.5 A 12 12 0 0 1 74 175.5 L 12 139.7 A 12 12 0 0 1 6 129.3 L 6 55.7 A 12 12 0 0 1 12 45.3 Z" fill="url(#whiteGrad)" stroke="rgba(0,0,0,0.02)" stroke-width="1.5" />
+        </svg>
+        <div class="hex-content">
+          <div class="icon-container" style="transform: rotate(15deg);">
+            <svg class="hex-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22v-4h3c1.65 0 3-1.35 3-3V12h4v-3h-4V6c0-1.65-1.35-3-3-3h-3V1h-3v2H6C4.35 3 3 4.35 3 6v3h2v3H3v3c0 1.65 1.35 3 3 3h3v4h3z"></path>
+            </svg>
+          </div>
+          <div class="hex-title">Integrations</div>
+          <div class="hex-sub">Unlimited</div>
+        </div>
+      </div>
+
+      <!-- Bottom Right Hexagon (Tags) -->
+      <div class="hex-card" style="--tx: 86px; --ty: 118px;">
+        <svg class="hex-bg" viewBox="0 0 160 185">
+          <path d="M 74 9.5 A 12 12 0 0 1 86 9.5 L 148 45.3 A 12 12 0 0 1 154 55.7 L 154 129.3 A 12 12 0 0 1 148 139.7 L 86 175.5 A 12 12 0 0 1 74 175.5 L 12 139.7 A 12 12 0 0 1 6 129.3 L 6 55.7 A 12 12 0 0 1 12 45.3 Z" fill="url(#whiteGrad)" stroke="rgba(0,0,0,0.02)" stroke-width="1.5" />
+        </svg>
+        <div class="hex-content">
+          <div class="icon-container">
+            <svg class="hex-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+              <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+          </div>
+          <div class="hex-title">Tags</div>
+          <div class="hex-sub">Unlimited</div>
+        </div>
+      </div>
+
+      <!-- Center Glow Core (Infinity Hexagon) - Mathematically Centered at (0, 0) -->
+      <div class="hex-card center-core" style="--tx: 0px; --ty: 0px;">
+        <svg class="hex-bg" viewBox="0 0 160 185">
+          <defs>
+            <linearGradient id="coreGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#021406" />
+              <stop offset="100%" stop-color="#000702" />
+            </linearGradient>
+          </defs>
+          <path d="M 74 9.5 A 12 12 0 0 1 86 9.5 L 148 45.3 A 12 12 0 0 1 154 55.7 L 154 129.3 A 12 12 0 0 1 148 139.7 L 86 175.5 A 12 12 0 0 1 74 175.5 L 12 139.7 A 12 12 0 0 1 6 129.3 L 6 55.7 A 12 12 0 0 1 12 45.3 Z" fill="url(#coreGrad)" stroke="#b1ff13" stroke-width="4.5" />
+        </svg>
+        <div class="hex-content">
+          <svg class="infinity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4zm0 0c2 2.67 4 4 6 4a4 4 0 1 0 0-8c-2 0-4 1.33-6 4z"/>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Capsule Bottom Navigation -->
+    <div class="footer-section">
+      <div class="unlimited-pill">
+        <div class="sparkles-group">
+          <svg class="star-icon main" viewBox="0 0 24 24"><path d="M12 2l3 6.5 6.5 3-6.5 3-3 6.5-3-6.5-6.5-3 6.5-3z" fill="#b1ff13" /></svg>
+          <svg class="star-icon sub" viewBox="0 0 24 24"><path d="M12 2l3 6.5 6.5 3-6.5 3-3 6.5-3-6.5-6.5-3 6.5-3z" fill="#b1ff13" /></svg>
+          <span class="pill-infinity">∞</span>
+        </div>
+        
+        <span class="pill-text">EVERYTHING IS <span class="highlight">UNLIMITED</span></span>
+        
+        <div class="sparkles-group">
+          <span class="pill-infinity">∞</span>
+          <svg class="star-icon sub" viewBox="0 0 24 24"><path d="M12 2l3 6.5 6.5 3-6.5 3-3 6.5-3-6.5-6.5-3 6.5-3z" fill="#b1ff13" /></svg>
+          <svg class="star-icon main" viewBox="0 0 24 24"><path d="M12 2l3 6.5 6.5 3-6.5 3-3 6.5-3-6.5-6.5-3 6.5-3z" fill="#b1ff13" /></svg>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /* Intelligently scales content to guarantee fitting within any mobile/desktop viewport without scrolling */
+    function adjustScaling() {
+      const cluster = document.querySelector('.hexagon-cluster');
+      if (!cluster) return;
+
+      const header = document.querySelector('.header-section');
+      const footer = document.querySelector('.footer-section');
+
+      const headerHeight = header ? header.offsetHeight : 120;
+      const footerHeight = footer ? footer.offsetHeight : 65;
+
+      // Ensure some safe breathing margins
+      const verticalPadding = 55; 
+      const horizontalPadding = 30;
+
+      const availableHeight = window.innerHeight - headerHeight - footerHeight - verticalPadding;
+      const availableWidth = window.innerWidth - horizontalPadding;
+
+      // Outer bounding box is 460px in the updated symmetric layout
+      const baseDimension = 460;
+
+      const scaleHeight = availableHeight / baseDimension;
+      const scaleWidth = availableWidth / baseDimension;
+
+      // Combine boundaries for fluid responsive scaling limits
+      const finalScale = Math.max(0.42, Math.min(1.05, Math.min(scaleHeight, scaleWidth)));
+      document.documentElement.style.setProperty('--cluster-scale', finalScale);
+    }
+
+    /* Beautiful 3D Particle Generator mimicking reference bubbles */
+    function initializeParticles() {
+      const container = document.getElementById('bubbles-container');
+      if (!container) return;
+
+      const isMobile = window.innerWidth < 768;
+      const totalParticles = isMobile ? 12 : 24;
+
+      for (let i = 0; i < totalParticles; i++) {
+        const bubble = document.createElement('div');
+        const isBackgroundGlow = Math.random() > 0.65;
+
+        if (isBackgroundGlow) {
+          bubble.className = 'deep-glow';
+          const size = Math.random() * 160 + 100;
+          bubble.style.width = `${size}px`;
+          bubble.style.height = `${size}px`;
+        } else {
+          bubble.className = 'bubble';
+          const size = Math.random() * 55 + 16;
+          bubble.style.width = `${size}px`;
+          bubble.style.height = `${size}px`;
+        }
+
+        // Randomly distribute across coordinates
+        bubble.style.left = `${Math.random() * 100}%`;
+        bubble.style.top = `${Math.random() * 100}%`;
+        bubble.style.opacity = Math.random() * 0.75 + 0.15;
+
+        // Custom parameters to establish individual float loops
+        const dx = (Math.random() - 0.5) * (isMobile ? 120 : 250);
+        const dy = (Math.random() - 0.5) * (isMobile ? 120 : 250);
+        bubble.style.setProperty('--dx', `${dx}px`);
+        bubble.style.setProperty('--dy', `${dy}px`);
+
+        const animationDuration = Math.random() * 25 + 20; // 20s to 45s loops
+        const startDelay = Math.random() * -25; // Pre-warm active loop states
+        bubble.style.animation = `floatBubble ${animationDuration}s ease-in-out ${startDelay}s infinite alternate`;
+
+        container.appendChild(bubble);
+      }
+    }
+
+    // Process event loops cleanly
+    window.addEventListener('resize', adjustScaling);
+    window.addEventListener('DOMContentLoaded', () => {
+      adjustScaling();
+      initializeParticles();
+    });
+    window.addEventListener('load', adjustScaling);
+  </script>
+</body>
+</html>

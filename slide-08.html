@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ROI Dashboard</title>
+    <style>
+        /* Typography imports matching the heavy industrial/marketing look */
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@400;500;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            width: 100vw;
+            height: 100dvh;
+            background: #010409;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-family: 'Roboto', sans-serif;
+            color: #ffffff;
+        }
+
+        /* * BACKGROUND ANIMATIONS
+         * Subtle, non-intrusive glowing auroras in the background 
+         */
+        .bg-layer {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #0a1128 0%, #010409 100%);
+        }
+        .aurora {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.35;
+            animation: floatGlow 15s infinite alternate ease-in-out;
+        }
+        .a1 { width: 60vw; height: 60vh; background: #1e3a8a; top: -10%; left: -10%; }
+        .a2 { width: 50vw; height: 50vh; background: #0f4c3a; bottom: -10%; right: -10%; animation-delay: -5s; }
+        
+        @keyframes floatGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(5%, 5%) scale(1.1); }
+        }
+
+        /* * DYNAMIC SCALING CONTAINER 
+         * This div calculates exactly to the optimal aspect ratio to fit the screen 
+         */
+        #app {
+            position: relative;
+            z-index: 10;
+            background: transparent;
+            display: flex;
+            flex-direction: column;
+            /* Padding scales using the dynamic unit --u (1% of canvas width) */
+            padding: calc(2 * var(--u)) calc(3 * var(--u));
+            transition: width 0.3s ease, height 0.3s ease;
+        }
+
+        /* Header Elements */
+        .title-row {
+            font-family: 'Oswald', sans-serif;
+            font-size: calc(7.8 * var(--u));
+            font-weight: 700;
+            text-align: center;
+            line-height: 1;
+            letter-spacing: -0.01em;
+            margin-bottom: calc(0.5 * var(--u));
+            text-transform: uppercase;
+        }
+        .text-yellow {
+            color: #ffe600;
+            text-shadow: 0 calc(0.2 * var(--u)) calc(1 * var(--u)) rgba(255, 230, 0, 0.4);
+        }
+
+        .glow-divider {
+            height: calc(0.2 * var(--u));
+            background: linear-gradient(90deg, transparent, #ffe600, transparent);
+            position: relative;
+            margin: calc(1.5 * var(--u)) auto;
+            width: 95%;
+        }
+        .glow-divider::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: calc(4 * var(--u)); 
+            height: calc(0.8 * var(--u));
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 calc(1.5 * var(--u)) #ffe600, 0 0 calc(3 * var(--u)) #ffe600;
+        }
+
+        .subtitle-row {
+            text-align: center;
+            font-size: calc(3.2 * var(--u));
+            font-weight: 500;
+            margin-bottom: calc(3 * var(--u));
+            letter-spacing: 0.02em;
+        }
+
+        /* Main 2-Column Grid Layout */
+        .body-grid {
+            display: flex;
+            gap: calc(3 * var(--u));
+            flex: 1;
+            min-height: 0;
+        }
+
+        .left-col {
+            flex: 1.7;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .right-col {
+            flex: 1;
+            background: #020617;
+            border: calc(0.2 * var(--u)) solid #1e293b;
+            border-radius: calc(3 * var(--u));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: calc(3 * var(--u)) calc(2 * var(--u));
+            box-shadow: inset 0 0 calc(4 * var(--u)) rgba(0,0,0,0.8);
+        }
+
+        /* Left Column Specifics */
+        .card {
+            background: #ffffff;
+            border-radius: calc(2.5 * var(--u));
+            display: flex;
+            align-items: center;
+            padding: calc(1.8 * var(--u)) calc(2 * var(--u));
+            box-shadow: 0 calc(1 * var(--u)) calc(2 * var(--u)) rgba(0,0,0,0.3);
+            height: 19%;
+        }
+        .c-blue { background: #e4f1fe; }
+        .c-green { background: #e6f5e9; }
+        .c-orange { background: #fcede7; }
+
+        .card-icon {
+            width: calc(12 * var(--u)); 
+            height: calc(12 * var(--u));
+            border-radius: 50%;
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            flex-shrink: 0;
+            margin-right: calc(3 * var(--u));
+            box-shadow: 0 calc(0.5 * var(--u)) calc(1.5 * var(--u)) rgba(0,0,0,0.2);
+        }
+        .card-icon svg { width: 50%; height: 50%; fill: #ffffff; }
+        
+        .bg-blue { background: #1d4ed8; }
+        .bg-green { background: #15803d; }
+        .bg-orange { background: #ea580c; }
+
+        .card-content { flex: 1; text-align: center; }
+        
+        .val { 
+            font-size: calc(6.5 * var(--u)); 
+            font-weight: 700; 
+            font-family: 'Oswald', sans-serif; 
+            line-height: 1; 
+        }
+        .val-blue { color: #1e40af; }
+        .val-green { color: #166534; }
+        .val-orange { color: #c2410c; }
+        
+        .val-gradient-green {
+            background: linear-gradient(to right, #166534, #22c55e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: calc(5.5 * var(--u));
+            font-weight: 900;
+            line-height: 1.2;
+        }
+
+        .title { font-size: calc(3 * var(--u)); font-weight: 700; color: #0f172a; line-height: 1.2; margin-top: calc(0.5 * var(--u)); }
+        .sub { font-size: calc(2.2 * var(--u)); font-weight: 500; color: #334155; margin-top: calc(0.5 * var(--u)); }
+        .sub-green { color: #15803d; }
+        .sub-red { color: #b91c1c; }
+
+        .down-arrow {
+            text-align: center;
+            color: #ffffff;
+            font-size: calc(4 * var(--u));
+            line-height: 0.5;
+            text-shadow: 0 calc(0.2 * var(--u)) calc(0.5 * var(--u)) rgba(0,0,0,0.5);
+        }
+
+        /* Right Column Specifics */
+        .rt-small { font-size: calc(2.8 * var(--u)); font-weight: 500; }
+        .rt-big { 
+            font-size: calc(11 * var(--u)); 
+            font-weight: 700; 
+            font-family: 'Oswald', sans-serif; 
+            color: #ffe600; 
+            line-height: 0.95; 
+            text-shadow: 0 calc(0.5 * var(--u)) calc(1 * var(--u)) rgba(0,0,0,0.6);
+            letter-spacing: -0.02em;
+        }
+        .rt-returns { font-size: calc(4 * var(--u)); font-weight: 700; line-height: 1; margin-bottom: calc(2 * var(--u)); }
+
+        .svg-chart-container {
+            flex: 1;
+            width: 100%;
+            min-height: 0; /* Prevents flex items from overflowing container */
+            position: relative;
+            display: flex;
+            align-items: flex-end; /* Snaps the graph to the bottom */
+            justify-content: center;
+            margin-bottom: calc(1 * var(--u));
+        }
+
+        .features-list {
+            text-align: center; 
+            font-size: calc(2.4 * var(--u)); 
+            font-weight: 500; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            gap: calc(0.6 * var(--u)); 
+            margin-top: calc(1.5 * var(--u));
+        }
+        .dot { 
+            width: calc(0.8 * var(--u)); 
+            height: calc(0.8 * var(--u)); 
+            background: #4ade80; 
+            border-radius: 50%; 
+            box-shadow: 0 0 calc(1 * var(--u)) #4ade80; 
+        }
+
+        /* Footer Element */
+        .footer {
+            margin-top: calc(2.5 * var(--u));
+            border: calc(0.25 * var(--u)) dashed #ffe600;
+            border-radius: calc(2 * var(--u));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: calc(3 * var(--u));
+            padding: calc(1.5 * var(--u)) 0;
+            background: #020617;
+            position: relative;
+        }
+
+        .chat-icon {
+            width: calc(7.5 * var(--u)); 
+            height: calc(7.5 * var(--u));
+            background: #0ea5e9;
+            border-radius: 50%;
+            position: relative;
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: calc(0.6 * var(--u));
+        }
+        .chat-icon::after {
+            content: ''; 
+            position: absolute;
+            bottom: calc(0.5 * var(--u)); 
+            left: calc(-0.2 * var(--u));
+            width: calc(2.5 * var(--u)); 
+            height: calc(2.5 * var(--u));
+            background: #0ea5e9;
+            clip-path: polygon(100% 0, 0 100%, 100% 100%);
+            transform: rotate(-15deg);
+        }
+        .chat-dot { width: calc(1.2 * var(--u)); height: calc(1.2 * var(--u)); background: #ffffff; border-radius: 50%; }
+
+        .footer-text { font-size: calc(4.5 * var(--u)); font-weight: 700; color: #ffffff; }
+
+        .coin {
+            width: calc(10 * var(--u)); 
+            height: calc(10 * var(--u));
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fef08a 0%, #eab308 40%, #a16207 100%);
+            border: calc(0.4 * var(--u)) solid #ca8a04;
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center;
+            box-shadow: 0 calc(0.5 * var(--u)) calc(1.5 * var(--u)) rgba(0,0,0,0.8), inset 0 0 calc(1 * var(--u)) #fef08a;
+            color: #451a03; 
+            font-weight: 900; 
+            line-height: 1;
+        }
+        .coin-val { font-size: calc(3.8 * var(--u)); font-family: 'Oswald', sans-serif;}
+        .coin-lbl { font-size: calc(2 * var(--u)); font-family: 'Roboto', sans-serif; font-weight: 700;}
+
+
+        /* =========================================
+         * DESKTOP & LAPTOP ENHANCEMENTS
+         * Expands layout elegantly to fill wider screens
+         * ========================================= */
+        .desktop-mode {
+            padding: calc(3 * var(--u)) calc(5 * var(--u)) !important;
+        }
+        .desktop-mode .title-row {
+            font-size: calc(8.5 * var(--u));
+        }
+        .desktop-mode .subtitle-row {
+            font-size: calc(3.5 * var(--u));
+            margin-bottom: calc(4 * var(--u));
+        }
+        .desktop-mode .body-grid {
+            gap: calc(5 * var(--u));
+        }
+        .desktop-mode .left-col {
+            flex: 1.5; /* Takes up a bit more horizontal space */
+        }
+        .desktop-mode .right-col {
+            flex: 1;
+            padding: calc(4 * var(--u)) calc(4 * var(--u));
+        }
+        .desktop-mode .card {
+            padding: calc(2 * var(--u)) calc(4 * var(--u));
+        }
+        .desktop-mode .card-icon {
+            width: calc(13 * var(--u));
+            height: calc(13 * var(--u));
+            margin-right: calc(4 * var(--u));
+        }
+        .desktop-mode .down-arrow {
+            font-size: calc(3.5 * var(--u));
+            margin: calc(-0.5 * var(--u)) 0;
+        }
+        
+        /* Shape left-col cards into a beautifully balanced horizontal layout */
+        .desktop-mode .card-content {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            grid-template-rows: auto auto;
+            column-gap: calc(2 * var(--u));
+            align-content: center;
+            align-items: center;
+            text-align: left;
+            height: 100%;
+            width: 100%;
+        }
+        .desktop-mode .val, 
+        .desktop-mode .val-gradient-green {
+            grid-column: 2;
+            grid-row: 1 / span 2;
+            font-size: calc(8 * var(--u));
+            margin: auto 0;
+            text-align: right;
+            line-height: 1;
+        }
+        .desktop-mode .title {
+            grid-column: 1;
+            grid-row: 1;
+            font-size: calc(3.2 * var(--u));
+            align-self: end;
+            margin: 0 0 calc(0.3 * var(--u)) 0 !important;
+        }
+        .desktop-mode .sub {
+            grid-column: 1;
+            grid-row: 2;
+            font-size: calc(2 * var(--u));
+            align-self: start;
+            margin: 0;
+        }
+
+        /* Balance right-col features into horizontal rows */
+        .desktop-mode .rt-big {
+            font-size: calc(13 * var(--u));
+        }
+        .desktop-mode .rt-returns {
+            font-size: calc(4.5 * var(--u));
+            margin-bottom: calc(1 * var(--u));
+        }
+        .desktop-mode .features-list {
+            display: none; /* Hide on desktop so the chart fully scales up */
+        }
+
+        .desktop-mode .footer {
+            margin-top: calc(4 * var(--u));
+            padding: calc(2 * var(--u)) 0;
+            gap: calc(6 * var(--u));
+        }
+        .desktop-mode .footer-text {
+            font-size: calc(5 * var(--u));
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Animated Background Layer -->
+    <div class="bg-layer">
+        <div class="aurora a1"></div>
+        <div class="aurora a2"></div>
+    </div>
+
+    <!-- Viewport Scaled App Container -->
+    <div id="app">
+        
+        <!-- Header Section -->
+        <div class="title-row">
+            <span>RETURN ON </span><span class="text-yellow">INVESTMENT (ROI)</span>
+        </div>
+        
+        <div class="glow-divider"></div>
+        
+        <div class="subtitle-row">
+            <span class="text-yellow">₹1,000 की</span> Investment से <span class="text-yellow">₹10-20 लाख</span> तक का Potential Business!
+        </div>
+
+        <!-- 2-Column Body Content -->
+        <div class="body-grid">
+            
+            <!-- Left Column: The Funnel Steps -->
+            <div class="left-col">
+                <!-- Card 1 -->
+                <div class="card c-blue">
+                    <div class="card-icon bg-blue">
+                        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                    </div>
+                    <div class="card-content">
+                        <div class="title">Messages Sent</div>
+                        <div class="sub">(Messaging Cost: ₹1,000 Only)</div>
+                        <div class="val val-blue">10,000</div>
+                    </div>
+                </div>
+
+                <div class="down-arrow">⬇</div>
+
+                <!-- Card 2 -->
+                <div class="card c-green">
+                    <div class="card-icon bg-green">
+                        <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                    </div>
+                    <div class="card-content">
+                        <div class="title">Interested Customers</div>
+                        <div class="sub sub-green">(5 – 10% Response Rate)</div>
+                        <div class="val val-green">500 – 1,000</div>
+                    </div>
+                </div>
+
+                <div class="down-arrow">⬇</div>
+
+                <!-- Card 3 -->
+                <div class="card c-orange">
+                    <div class="card-icon bg-orange">
+                        <!-- Custom Cart + Checkmark composition -->
+                        <svg viewBox="0 0 24 24">
+                            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+                            <circle cx="16" cy="6" r="6" fill="#ea580c" stroke="#ffffff" stroke-width="1.5"/>
+                            <path d="M13 6l2 2 3-3" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="card-content">
+                        <div class="title">Product Purchases</div>
+                        <div class="sub sub-red">(2 – 3% Conversion Rate)</div>
+                        <div class="val val-orange">200 – 300</div>
+                    </div>
+                </div>
+
+                <div class="down-arrow">⬇</div>
+
+                <!-- Card 4 -->
+                <div class="card c-green">
+                    <div class="card-icon bg-green">
+                        <!-- Custom Trend/Rupee icon -->
+                        <svg viewBox="0 0 24 24">
+                            <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/>
+                            <text x="5" y="14" fill="#ffffff" font-size="7" font-weight="900" font-family="Roboto">₹</text>
+                        </svg>
+                    </div>
+                    <div class="card-content">
+                        <div class="title" style="margin-top:0;">Potential Business Generated</div>
+                        <div class="val-gradient-green">₹10 L – ₹20 L</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Big Returns Panel -->
+            <div class="right-col">
+                <div class="rt-small">Small Investment</div>
+                <div class="rt-big">BIG</div>
+                <div class="rt-returns">RETURNS!</div>
+
+                <!-- Generated SVG 3D Glow Chart and Rupee -->
+                <div class="svg-chart-container">
+                    <svg viewBox="0 0 100 110" style="width:100%; height:100%; max-height:100%;">
+                        <defs>
+                            <!-- Gradients -->
+                            <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#38bdf8"/>
+                                <stop offset="100%" stop-color="#1e3a8a"/>
+                            </linearGradient>
+                            <linearGradient id="arrowGrad" x1="0" y1="1" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#4ade80"/>
+                                <stop offset="100%" stop-color="#a3e635"/>
+                            </linearGradient>
+                            <linearGradient id="rupeeGrad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#fef08a"/>
+                                <stop offset="50%" stop-color="#eab308"/>
+                                <stop offset="100%" stop-color="#a16207"/>
+                            </linearGradient>
+                            <!-- Glow Filters -->
+                            <filter id="glowGreen" x="-20%" y="-20%" width="140%" height="140%">
+                                <feGaussianBlur stdDeviation="2.5" result="blur" />
+                                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                            </filter>
+                            <filter id="glowGold" x="-20%" y="-20%" width="140%" height="140%">
+                                <feGaussianBlur stdDeviation="2.5" result="blur" />
+                                <feOffset dx="0" dy="2" result="offsetblur"/>
+                                <feComponentTransfer><feFuncA type="linear" slope="0.8"/></feComponentTransfer>
+                                <feMerge> 
+                                    <feMergeNode/>
+                                    <feMergeNode in="SourceGraphic"/>
+                                </feMerge>
+                            </filter>
+                        </defs>
+                        
+                        <!-- 3D Look Bars -->
+                        <!-- Bar 1 -->
+                        <rect x="8" y="80" width="15" height="30" fill="url(#barGrad)" rx="2"/>
+                        <rect x="8" y="80" width="15" height="4" fill="#7dd3fc" opacity="0.5" rx="2"/>
+                        <!-- Bar 2 -->
+                        <rect x="30" y="60" width="15" height="50" fill="url(#barGrad)" rx="2"/>
+                        <rect x="30" y="60" width="15" height="4" fill="#7dd3fc" opacity="0.5" rx="2"/>
+                        <!-- Bar 3 -->
+                        <rect x="52" y="40" width="15" height="70" fill="url(#barGrad)" rx="2"/>
+                        <rect x="52" y="40" width="15" height="4" fill="#7dd3fc" opacity="0.5" rx="2"/>
+                        <!-- Bar 4 -->
+                        <rect x="74" y="15" width="15" height="95" fill="url(#barGrad)" rx="2"/>
+                        <rect x="74" y="15" width="15" height="4" fill="#7dd3fc" opacity="0.5" rx="2"/>
+
+                        <!-- Sweeping Growth Arrow -->
+                        <path d="M -5 85 Q 40 45 85 20" fill="none" stroke="url(#arrowGrad)" stroke-width="4.5" stroke-linecap="round" filter="url(#glowGreen)"/>
+                        <polygon points="75,10 92,12 85,30" fill="#a3e635" filter="url(#glowGreen)"/>
+
+                        <!-- Giant Glowing Rupee -->
+                        <text x="48" y="98" text-anchor="middle" font-family="'Roboto', sans-serif" font-weight="900" font-size="70" fill="url(#rupeeGrad)" filter="url(#glowGold)">₹</text>
+                    </svg>
+                </div>
+
+                <div class="features-list">
+                    <div>Low Cost</div>
+                    <div class="dot"></div>
+                    <div>High Impact</div>
+                    <div class="dot"></div>
+                    <div>Massive Growth</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer Call to Action -->
+        <div class="footer">
+            <div class="chat-icon">
+                <div class="chat-dot"></div>
+                <div class="chat-dot"></div>
+                <div class="chat-dot"></div>
+            </div>
+            <div class="footer-text">1 Message &nbsp;=</div>
+            <div class="coin">
+                <span class="coin-val">10</span>
+                <span class="coin-lbl">पैसे</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function resizeApp() {
+            const app = document.getElementById('app');
+            const winW = window.innerWidth;
+            const winH = window.innerHeight;
+            
+            // Check if user is on Desktop / Laptop (Wide format)
+            if (winW > 992 && winW > winH) {
+                // DESKTOP MODE: Fill the screen entirely horizontally
+                let appWidth = winW;
+                // Cap extreme ultrawide widths so the design remains focused
+                if (appWidth > 1600) appWidth = 1600; 
+                
+                app.style.width = appWidth + 'px';
+                app.style.height = '100dvh';
+                app.style.maxWidth = 'none';
+                
+                // Calculate scale unit so it perfectly prevents BOTH vertical & horizontal overflow
+                let uByHeight = winH / 135;       // Keeps it from overflowing vertically
+                let uByWidth = appWidth / 180;    // Keeps it from overflowing horizontally
+                
+                let baseU = Math.min(uByHeight, uByWidth);
+                app.style.setProperty('--u', baseU + 'px');
+                
+                app.classList.add('desktop-mode');
+                
+            } else {
+                // MOBILE / TABLET MODE: Keep strict locked vertical aspect ratio (As requested)
+                const targetRatio = 1 / 1.35;
+                let w, h;
+                
+                if (winW / winH > targetRatio) {
+                    h = winH; 
+                    w = winH * targetRatio;
+                } else {
+                    w = winW; 
+                    h = winW / targetRatio;
+                }
+                
+                app.style.width = w + 'px';
+                app.style.height = h + 'px';
+                app.style.maxWidth = 'none';
+                
+                app.style.setProperty('--u', (w / 100) + 'px');
+                
+                app.classList.remove('desktop-mode');
+            }
+        }
+
+        window.addEventListener('resize', resizeApp);
+        window.addEventListener('DOMContentLoaded', resizeApp);
+    </script>
+</body>
+</html>

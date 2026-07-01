@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Meet Your AI Salesman</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Poppins', 'sans-serif'] },
+                    colors: {
+                        darkBg: '#050a08',
+                        themeGreen: '#1ddc62',
+                        themeLightGreen: '#a7f3d0'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #030706;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(29, 220, 98, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(29, 220, 98, 0.12) 0%, transparent 40%),
+                radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 20px 20px;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: clamp(10px, 3vw, 30px);
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            flex-direction: column;
+            gap: clamp(15px, 4vw, 30px);
+        }
+
+        /* --- Header Avatar Radar Glow --- */
+        .radar-circle {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px dashed rgba(29, 220, 98, 0.3);
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            animation: spin 20s linear infinite;
+        }
+        .radar-circle-1 { width: 140%; height: 140%; border-style: dotted; border-width: 2px; }
+        .radar-circle-2 { width: 100%; height: 100%; border: 1px solid rgba(29, 220, 98, 0.2); }
+        .radar-circle-3 { width: 60%; height: 60%; background: radial-gradient(circle, rgba(29,220,98,0.2) 0%, transparent 70%); }
+        
+        @keyframes spin { 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+        .floating-icon { animation: float 6s ease-in-out infinite; }
+        .floating-icon:nth-child(2) { animation-delay: -2s; }
+        .floating-icon:nth-child(3) { animation-delay: -4s; }
+
+        /* --- Feature Card Base --- */
+        .feature-card {
+            background: linear-gradient(145deg, rgba(20, 25, 22, 0.9) 0%, rgba(10, 12, 10, 0.95) 100%);
+            backdrop-filter: blur(10px);
+            border-radius: clamp(10px, 2vw, 16px);
+            display: flex;
+            align-items: stretch; /* Stretch to fill height */
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            min-height: clamp(80px, 15vw, 130px);
+            padding: clamp(8px, 1.5vw, 16px);
+            gap: clamp(6px, 1.5vw, 12px);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card-number {
+            position: absolute;
+            top: clamp(8px, 1.5vw, 16px);
+            left: clamp(8px, 1.5vw, 16px);
+            width: clamp(16px, 3.5vw, 28px);
+            height: clamp(16px, 3.5vw, 28px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: clamp(9px, 1.8vw, 14px);
+            color: #000;
+            z-index: 10;
+        }
+
+        /* Responsive Text Clamps for strict 2-column fitting */
+        .fluid-title { font-size: clamp(11px, 2.2vw, 18px); line-height: 1.2; }
+        .fluid-desc { font-size: clamp(7px, 1.4vw, 12px); line-height: 1.4; color: #a1a1aa; }
+
+        /* Decorative mockups */
+        .mockup-container {
+            flex-shrink: 0;
+            width: clamp(40px, 10vw, 90px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        
+        <!-- === HEADER SECTION === -->
+        <div class="flex flex-row items-center justify-between w-full">
+            
+            <!-- Left Text Content -->
+            <div class="flex flex-col flex-1 z-10 w-[60%]">
+                <div class="flex items-center gap-2 mb-1 lg:mb-2">
+                    <div class="bg-gradient-to-br from-green-400 to-green-600 p-[clamp(4px,1vw,8px)] rounded-lg shadow-[0_0_15px_rgba(34,197,94,0.5)]">
+                        <i class="fa-solid fa-robot text-black text-[clamp(14px,3vw,24px)]"></i>
+                    </div>
+                </div>
+                
+                <h1 class="flex flex-col tracking-tight leading-[0.9]">
+                    <span class="text-white font-black text-[clamp(24px,5.5vw,48px)] tracking-wider">MEET YOUR</span>
+                    <span class="font-black text-transparent bg-clip-text bg-gradient-to-r from-themeLightGreen via-themeGreen to-green-600 text-[clamp(32px,7.5vw,68px)] drop-shadow-[0_0_15px_rgba(29,220,98,0.4)]">
+                        AI SALESMAN
+                    </span>
+                </h1>
+                
+                <p class="mt-[clamp(8px,2vw,16px)] text-gray-300 font-medium text-[clamp(9px,2vw,16px)] leading-snug max-w-[90%] border-l-[3px] border-themeGreen pl-[clamp(8px,1.5vw,16px)]">
+                    Your AI Salesman handles every task automatically, so you can focus on 
+                    <span class="text-themeGreen font-bold drop-shadow-[0_0_8px_rgba(29,220,98,0.5)]">closing more deals.</span>
+                </p>
+            </div>
+
+            <!-- Right Avatar & Graphics -->
+            <div class="relative w-[40%] flex justify-end items-center h-[clamp(120px,25vw,250px)]">
+                <!-- Glowing Radar Background -->
+                <div class="absolute w-[clamp(100px,20vw,200px)] h-[clamp(100px,20vw,200px)] right-[5%] z-0">
+                    <div class="radar-circle radar-circle-3"></div>
+                    <div class="radar-circle radar-circle-2"></div>
+                    <div class="radar-circle radar-circle-1"></div>
+                    
+                    <!-- 3D Avatar representation using layered CSS/Icons -->
+                    <div class="absolute inset-0 flex items-end justify-center z-10 overflow-hidden rounded-b-full">
+                        <div class="w-[85%] h-[90%] bg-gradient-to-t from-black via-gray-800 to-gray-700 rounded-t-[40%] flex items-center justify-center border-t-2 border-gray-600 shadow-[inset_0_10px_20px_rgba(255,255,255,0.1)] relative">
+                             <i class="fa-solid fa-user-tie text-[clamp(40px,9vw,90px)] text-gray-300 mb-[-10%] drop-shadow-2xl"></i>
+                             <div class="absolute top-[30%] right-[30%] w-[clamp(8px,1.5vw,16px)] h-[clamp(8px,1.5vw,16px)] bg-black rounded-full flex items-center justify-center"><div class="w-1/2 h-1/2 bg-gray-400 rounded-full"></div></div> <!-- Headset mic -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Floating Glass Icons -->
+                <div class="absolute top-[10%] left-[10%] bg-white/10 backdrop-blur-md border border-white/20 p-[clamp(4px,1vw,8px)] rounded-[clamp(6px,1vw,10px)] floating-icon z-20 shadow-[0_0_15px_rgba(29,220,98,0.3)]">
+                    <i class="fa-solid fa-comment-dots text-white text-[clamp(12px,2.5vw,20px)]"></i>
+                </div>
+                <div class="absolute top-[20%] right-[-5%] bg-white/10 backdrop-blur-md border border-white/20 p-[clamp(4px,1vw,8px)] rounded-[clamp(6px,1vw,10px)] floating-icon z-20 shadow-[0_0_15px_rgba(29,220,98,0.3)]">
+                    <i class="fa-solid fa-calendar-days text-white text-[clamp(12px,2.5vw,20px)]"></i>
+                </div>
+                <div class="absolute bottom-[10%] left-[0%] bg-white/10 backdrop-blur-md border border-white/20 p-[clamp(4px,1vw,8px)] rounded-[clamp(6px,1vw,10px)] floating-icon z-20 shadow-[0_0_15px_rgba(29,220,98,0.3)]">
+                    <i class="fa-solid fa-clipboard-list text-white text-[clamp(12px,2.5vw,20px)]"></i>
+                </div>
+                <div class="absolute bottom-[20%] right-[5%] bg-white/10 backdrop-blur-md border border-white/20 p-[clamp(4px,1vw,8px)] rounded-[clamp(6px,1vw,10px)] floating-icon z-20 shadow-[0_0_15px_rgba(29,220,98,0.3)]">
+                    <i class="fa-solid fa-location-dot text-white text-[clamp(12px,2.5vw,20px)]"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- === DIVIDER === -->
+        <div class="flex items-center justify-center gap-[clamp(8px,2vw,16px)] w-full">
+            <div class="h-[1px] bg-themeGreen flex-grow opacity-50 shadow-[0_0_5px_#1ddc62]"></div>
+            <div class="w-[clamp(4px,1vw,6px)] h-[clamp(4px,1vw,6px)] bg-themeGreen rounded-full shadow-[0_0_8px_#1ddc62]"></div>
+            <span class="text-themeGreen font-bold tracking-widest text-[clamp(8px,1.6vw,14px)] text-center drop-shadow-[0_0_5px_rgba(29,220,98,0.5)] uppercase">
+                Your AI Salesman Handles Everything Automatically
+            </span>
+            <div class="w-[clamp(4px,1vw,6px)] h-[clamp(4px,1vw,6px)] bg-themeGreen rounded-full shadow-[0_0_8px_#1ddc62]"></div>
+            <div class="h-[1px] bg-themeGreen flex-grow opacity-50 shadow-[0_0_5px_#1ddc62]"></div>
+        </div>
+
+        <!-- === FEATURES GRID (STRICT 2 COLUMN) === -->
+        <div class="grid grid-cols-2 gap-[clamp(10px,2vw,20px)] w-full pb-6">
+            
+            <!-- Card 1: Instant Reply -->
+            <div class="feature-card border border-green-500/30 hover:shadow-[0_0_20px_rgba(34,197,94,0.2)] group pl-[clamp(28px,5vw,50px)]">
+                <div class="card-number bg-[#22c55e]">1</div>
+                
+                <div class="flex flex-col justify-center flex-1">
+                    <div class="flex items-center gap-[clamp(4px,1vw,8px)] mb-1">
+                        <div class="w-[clamp(18px,4vw,32px)] h-[clamp(18px,4vw,32px)] rounded-full bg-green-500/20 flex items-center justify-center">
+                            <i class="fa-solid fa-comment-dots text-green-500 text-[clamp(10px,2vw,16px)] drop-shadow-[0_0_5px_rgba(34,197,94,0.8)]"></i>
+                        </div>
+                        <h3 class="font-bold text-white fluid-title">Instant Reply</h3>
+                    </div>
+                    <p class="fluid-desc">Replies to every customer within seconds.</p>
+                </div>
+                
+                <!-- Mockup: Chat Phone -->
+                <div class="mockup-container">
+                    <div class="w-[70%] h-[90%] bg-gray-900 border-[1.5px] border-gray-700 rounded-lg relative overflow-hidden flex flex-col items-center p-1 shadow-[0_5px_15px_rgba(0,0,0,0.5)]">
+                        <div class="w-1/3 h-[2px] bg-gray-600 rounded-full mb-1"></div>
+                        <div class="w-full bg-green-500/20 rounded-[2px] h-[25%] mb-1 flex items-center p-0.5"><div class="w-2/3 h-1 bg-green-400 rounded-full"></div></div>
+                        <div class="w-full bg-gray-700/50 rounded-[2px] h-[25%] mb-1 flex items-center justify-end p-0.5"><div class="w-1/2 h-1 bg-gray-400 rounded-full"></div></div>
+                        <div class="w-full bg-green-500/20 rounded-[2px] h-[25%] flex items-center p-0.5 relative"><div class="w-3/4 h-1 bg-green-400 rounded-full"></div>
+                        <i class="fa-solid fa-circle-check text-green-500 absolute -bottom-1 -right-1 text-[clamp(8px,1.5vw,12px)] bg-black rounded-full"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Customer Details -->
+            <div class="feature-card border border-orange-500/30 hover:shadow-[0_0_20px_rgba(249,115,22,0.2)] group pl-[clamp(28px,5vw,50px)]">
+                <div class="card-number bg-[#f97316]">2</div>
+                
+                <div class="flex flex-col justify-center flex-1">
+                    <h3 class="font-bold text-white fluid-title mb-1 leading-tight">Customer Details Collection</h3>
+                    <p class="fluid-desc">Collects all required customer information automatically.</p>
+                </div>
+                
+                <!-- Mockup: Clipboard -->
+                <div class="mockup-container">
+                    <div class="relative w-[80%] aspect-[3/4] bg-white rounded-md border-t-4 border-gray-300 shadow-[0_5px_15px_rgba(0,0,0,0.5)] flex flex-col pt-3 px-1.5 gap-1.5">
+                        <div class="absolute -top-2 left-1/2 -translate-x-1/2 w-[40%] h-3 bg-gray-400 rounded-sm"></div> <!-- Clip -->
+                        <div class="flex items-center gap-1"><i class="fa-solid fa-square-check text-orange-500 text-[clamp(6px,1vw,10px)]"></i><div class="w-[70%] h-1 bg-gray-300 rounded-full"></div></div>
+                        <div class="flex items-center gap-1"><i class="fa-solid fa-square-check text-orange-500 text-[clamp(6px,1vw,10px)]"></i><div class="w-[80%] h-1 bg-gray-300 rounded-full"></div></div>
+                        <div class="flex items-center gap-1"><i class="fa-solid fa-square-check text-orange-500 text-[clamp(6px,1vw,10px)]"></i><div class="w-[60%] h-1 bg-gray-300 rounded-full"></div></div>
+                        <div class="absolute -bottom-2 -right-2 w-[clamp(20px,4vw,32px)] h-[clamp(20px,4vw,32px)] bg-gradient-to-br from-orange-400 to-orange-600 rounded-full flex items-center justify-center shadow-lg border-2 border-black">
+                            <i class="fa-solid fa-user text-white text-[clamp(10px,2vw,14px)]"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Quotation Sent -->
+            <div class="feature-card border border-purple-500/30 hover:shadow-[0_0_20px_rgba(168,85,247,0.2)] group pl-[clamp(28px,5vw,50px)]">
+                <div class="card-number bg-[#a855f7]">3</div>
+                
+                <div class="flex flex-col justify-center flex-1">
+                    <div class="flex items-center gap-[clamp(4px,1vw,8px)] mb-1">
+                        <div class="w-[clamp(18px,4vw,32px)] h-[clamp(18px,4vw,32px)] rounded-full bg-purple-500/20 flex items-center justify-center">
+                            <i class="fa-brands fa-whatsapp text-purple-400 text-[clamp(12px,2.5vw,18px)] drop-shadow-[0_0_5px_rgba(168,85,247,0.8)]"></i>
+                        </div>
+                        <h3 class="font-bold text-white fluid-title">Quotation Sent</h3>
+                    </div>
+                    <p class="fluid-desc">Sends the quotation automatically as per customer requirements.</p>
+                </div>
+                
+                <!-- Mockup: Document with Rupee -->
+                <div class="mockup-container">
+                    <div class="w-[70%] aspect-[3/4] bg-gradient-to-br from-purple-100 to-white rounded-md shadow-[0_5px_15px_rgba(0,0,0,0.5)] p-1.5 flex flex-col gap-1 relative transform rotate-6">
+                        <div class="w-full h-1.5 bg-purple-200 rounded-full mb-1"></div>
+                        <div class="w-[80%] h-1 bg-gray-300 rounded-full"></div>
+                        <div class="w-[60%] h-1 bg-gray-300 rounded-full"></div>
+                        <div class="mt-auto flex justify-between items-center w-full">
+                            <div class="flex flex-col gap-0.5"><div class="w-3 h-1 bg-green-400 rounded-full"></div><div class="w-3 h-1 bg-green-400 rounded-full"></div></div>
+                        </div>
+                        <div class="absolute -bottom-2 -right-2 w-[clamp(20px,4vw,32px)] h-[clamp(20px,4vw,32px)] bg-gradient-to-br from-purple-500 to-purple-700 rounded-full flex items-center justify-center shadow-lg border-2 border-black">
+                            <i class="fa-solid fa-indian-rupee-sign text-white text-[clamp(10px,2vw,14px)] font-bold"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Site Visit Scheduled -->
+            <div class="feature-card border border-blue-500/30 hover:shadow-[0_0_20px_rgba(59,130,246,0.2)] group pl-[clamp(28px,5vw,50px)]">
+                <div class="card-number bg-[#3b82f6]">4</div>
+                
+                <div class="flex flex-col justify-center flex-1">
+                    <h3 class="font-bold text-white fluid-title mb-1 leading-tight">Site Visit Scheduled</h3>
+                    <p class="fluid-desc">Schedules the site visit automatically at a suitable date & time.</p>
+                </div>
+                
+                <!-- Mockup: Calendar -->
+                <div class="mockup-container">
+                    <div class="w-[85%] aspect-square bg-white rounded-lg shadow-[0_5px_15px_rgba(0,0,0,0.5)] flex flex-col overflow-hidden relative">
+                        <div class="w-full h-[30%] bg-blue-600 flex justify-around items-end pb-0.5">
+                            <div class="w-1 h-[120%] bg-gray-300 rounded-full translate-y-[-20%] shadow-sm"></div>
+                            <div class="w-1 h-[120%] bg-gray-300 rounded-full translate-y-[-20%] shadow-sm"></div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-0.5 p-1.5 flex-1 bg-gray-100">
+                            <div class="bg-gray-300 rounded-sm"></div><div class="bg-gray-300 rounded-sm"></div><div class="bg-gray-300 rounded-sm"></div>
+                            <div class="bg-gray-300 rounded-sm"></div><div class="bg-blue-500 rounded-sm shadow-[0_0_5px_#3b82f6]"></div><div class="bg-gray-300 rounded-sm"></div>
+                            <div class="bg-gray-300 rounded-sm"></div><div class="bg-gray-300 rounded-sm"></div><div class="bg-gray-300 rounded-sm"></div>
+                        </div>
+                        <div class="absolute -bottom-2 -right-2 w-[clamp(20px,4vw,32px)] h-[clamp(20px,4vw,32px)] bg-gradient-to-br from-blue-500 to-blue-700 rounded-full flex items-center justify-center shadow-lg border-2 border-black">
+                            <i class="fa-solid fa-clock text-white text-[clamp(10px,2vw,14px)] font-bold"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5: Location Shared -->
+            <div class="feature-card border border-red-500/30 hover:shadow-[0_0_20px_rgba(239,68,68,0.2)] group pl-[clamp(28px,5vw,50px)]">
+                <div class="card-number bg-[#ef4444] text-white">5</div>
+                
+                <div class="flex flex-col justify-center flex-1">
+                    <div class="flex items-center gap-[clamp(4px,1vw,8px)] mb-1">
+                        <div class="w-[clamp(18px,4vw,32px)] h-[clamp(18px,4vw,32px)] rounded-full bg-red-500/20 flex items-center justify-center">
+                            <i class="fa-solid fa-map-location-dot text-red-500 text-[clamp(10px,2vw,14px)] drop-shadow-[0_0_5px_rgba(239,68,68,0.8)]"></i>
+                        </div>
+                        <h3 class="font-bold text-white fluid-title">Location Shared</h3>
+                    </div>
+                    <p class="fluid-desc">Shares office / site location and Google Maps automatically.</p>
+                </div>
+                
+                <!-- Mockup: Map & Pin -->
+                <div class="mockup-container">
+                    <div class="relative w-[90%] aspect-[4/3] transform -rotate-6">
+                        <!-- Folded Map -->
+                        <div class="absolute inset-0 flex">
+                            <div class="flex-1 bg-blue-200 transform skew-y-6 rounded-l-sm border-r border-blue-300"></div>
+                            <div class="flex-1 bg-blue-300 transform -skew-y-6 border-r border-blue-400"></div>
+                            <div class="flex-1 bg-blue-200 transform skew-y-6 rounded-r-sm"></div>
+                        </div>
+                        <!-- Pin -->
+                        <div class="absolute -top-[30%] left-[50%] -translate-x-1/2 flex flex-col items-center drop-shadow-[0_5px_5px_rgba(0,0,0,0.5)] z-10">
+                            <i class="fa-solid fa-location-dot text-[clamp(24px,6vw,40px)] text-red-600"></i>
+                            <div class="w-1.5 h-0.5 bg-black/40 rounded-full mt-[-2px] blur-[1px]"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6: Automatic Follow-Up -->
+            <div class="feature-card border border-lime-500/30 hover:shadow-[0_0_20px_rgba(132,204,22,0.2)] group pl-[clamp(28px,5vw,50px)]">
+                <div class="card-number bg-[#84cc16]">6</div>
+                
+                <div class="flex flex-col justify-center flex-1">
+                    <h3 class="font-bold text-white fluid-title mb-1 leading-tight">Automatic Follow-Up</h3>
+                    <p class="fluid-desc">Sends follow-up messages automatically until customer responds.</p>
+                </div>
+                
+                <!-- Mockup: Sync/Chat Icon -->
+                <div class="mockup-container">
+                    <div class="relative w-[80%] aspect-square flex items-center justify-center">
+                        <i class="fa-solid fa-arrows-rotate text-lime-500 text-[clamp(35px,8vw,60px)] drop-shadow-[0_0_10px_rgba(132,204,22,0.5)]"></i>
+                        <div class="absolute inset-0 flex items-center justify-center bg-black/20 rounded-full backdrop-blur-[2px] m-[15%]">
+                            <i class="fa-solid fa-comment-dots text-white text-[clamp(14px,3vw,24px)] drop-shadow-md"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 7: Appointment Reminders -->
+            <div class="feature-card border border-yellow-500/30 hover:shadow-[0_0_20px_rgba(234,179,8,0.2)] group pl-[clamp(28px,5vw,50px)]">
+                <div class="card-number bg-[#eab308]">7</div>
+                
+                <div class="flex flex-col justify-center flex-1">
+                    <div class="flex items-center gap-[clamp(4px,1vw,8px)] mb-1">
+                        <div class="w-[clamp(18px,4vw,32px)] h-[clamp(18px,4vw,32px)] rounded-full bg-yellow-500/20 flex items-center justify-center">
+                            <i class="fa-solid fa-file-lines text-yellow-500 text-[clamp(10px,2vw,14px)] drop-shadow-[0_0_5px_rgba(234,179,8,0.8)]"></i>
+                        </div>
+                        <h3 class="font-bold text-white fluid-title leading-tight">Appointment<br>Reminders</h3>
+                    </div>
+                    <p class="fluid-desc">Sends reminders before the scheduled meeting or site visit.</p>
+                </div>
+                
+                <!-- Mockup: Bell Notification -->
+                <div class="mockup-container">
+                    <div class="relative w-[70%] aspect-square flex items-center justify-center group-hover:animate-bounce">
+                        <i class="fa-solid fa-bell text-[clamp(40px,9vw,65px)] text-yellow-500 drop-shadow-[0_5px_15px_rgba(234,179,8,0.5)]"></i>
+                        <span class="absolute top-[10%] right-[0%] bg-red-600 text-white font-bold text-[clamp(8px,1.5vw,12px)] w-[clamp(14px,3vw,20px)] h-[clamp(14px,3vw,20px)] flex items-center justify-center rounded-full border border-black shadow-[0_0_5px_rgba(220,38,38,0.8)]">1</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 8: Installation Updates -->
+            <div class="feature-card border border-cyan-500/30 hover:shadow-[0_0_20px_rgba(6,182,212,0.2)] group pl-[clamp(28px,5vw,50px)]">
+                <div class="card-number bg-[#06b6d4]">8</div>
+                
+                <div class="flex flex-col justify-center flex-1">
+                    <h3 class="font-bold text-white fluid-title mb-1 leading-tight">Installation Updates</h3>
+                    <p class="fluid-desc">Keeps the customer updated about installation automatically.</p>
+                </div>
+                
+                <!-- Mockup: Solar Panel -->
+                <div class="mockup-container">
+                    <div class="relative w-[90%] flex flex-col items-center">
+                        <div class="w-full aspect-[2/1] bg-blue-800 border-2 border-gray-300 rounded-sm transform perspective-500 rotateX-45 shadow-[0_10px_20px_rgba(0,0,0,0.8)] grid grid-cols-4 grid-rows-2 gap-[1px] p-[1px] bg-gray-400">
+                            <!-- Solar Grid cells -->
+                            <div class="bg-blue-600"></div><div class="bg-blue-600"></div><div class="bg-blue-600"></div><div class="bg-blue-600"></div>
+                            <div class="bg-blue-600"></div><div class="bg-blue-600"></div><div class="bg-blue-600

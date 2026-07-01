@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Automatic Drip Campaign - No Scroll</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Poppins', 'sans-serif'] },
+                    colors: {
+                        day1: '#22c55e', day3: '#3b82f6', day7: '#a855f7', 
+                        day15: '#f97316', day30: '#ef4444'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Lock body to exactly 100% of screen height */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0f172a;
+            background-image: 
+                radial-gradient(circle at 10% 90%, rgba(126, 34, 206, 0.5) 0%, transparent 40%),
+                radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.4) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(30, 58, 138, 0.8) 0%, #0ea5e9 100%);
+            background-attachment: fixed;
+            height: 100dvh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; /* STRICTLY NO SCROLLING */
+        }
+
+        /* Animated Bubbles */
+        .bubble-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; pointer-events: none; overflow: hidden;
+        }
+        .bubble {
+            position: absolute;
+            bottom: -50px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8), rgba(255,255,255,0.1));
+            box-shadow: inset 0 0 15px rgba(255,255,255,0.4), 0 5px 15px rgba(0,0,0,0.1);
+            animation: rise infinite ease-in;
+            backdrop-filter: blur(2px);
+        }
+        @keyframes rise {
+            0% { transform: translateY(0) scale(0.8) translateX(0); opacity: 0; }
+            20% { opacity: 0.6; }
+            80% { opacity: 0.3; }
+            100% { transform: translateY(-120vh) scale(1.2) translateX(20px); opacity: 0; }
+        }
+
+        /* Container distributes available vertical space perfectly */
+        .app-container {
+            width: 100%;
+            max-width: 650px;
+            height: 98dvh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1vh 2vw;
+            z-index: 10;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-radius: clamp(8px, 1.5vh, 16px);
+            padding: clamp(4px, 1vh, 12px) clamp(8px, 2vw, 16px);
+            display: flex;
+            align-items: center;
+            gap: clamp(6px, 1.5vw, 16px);
+        }
+
+        /* Pure Vertical-Height (vh) based Typography for guaranteed fit */
+        .title-main { font-size: clamp(16px, 3.5vh, 32px); line-height: 1; font-weight: 900; }
+        .title-sub { font-size: clamp(10px, 2vh, 18px); line-height: 1; font-weight: 800; color: #1e3a8a; }
+        
+        .card-title { font-size: clamp(9px, 1.8vh, 16px); line-height: 1.1; font-weight: 800; }
+        .card-desc { font-size: clamp(7px, 1.3vh, 12px); line-height: 1.2; font-weight: 600; color: #334155; }
+        
+        .badge-text { font-size: clamp(7px, 1.4vh, 12px); font-weight: 800; letter-spacing: 0.5px; }
+
+        /* Timeline alignment */
+        .timeline-card { height: clamp(45px, 8.5vh, 70px); }
+
+        .timeline-col {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex-grow: 1;
+            margin: 0.5vh 0;
+            min-h-0; /* Allows flex items to shrink */
+        }
+        
+        .timeline-line {
+            position: absolute;
+            left: clamp(40px, 12vw, 70px);
+            top: 2%; bottom: 2%;
+            width: clamp(2px, 0.3vw, 3px);
+            background: rgba(255, 255, 255, 0.5);
+            transform: translateX(-50%);
+            z-index: 0;
+            border-radius: 4px;
+        }
+
+        .icon-circle {
+            width: clamp(24px, 4.5vh, 45px);
+            height: clamp(24px, 4.5vh, 45px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .icon-circle i { font-size: clamp(12px, 2.2vh, 22px); }
+        .end-icon { font-size: clamp(12px, 2.5vh, 24px); }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Water Bubbles Background -->
+    <div class="bubble-container">
+        <div class="bubble" style="width: 40px; height: 40px; left: 10%; animation-duration: 8s; animation-delay: 0s;"></div>
+        <div class="bubble" style="width: 60px; height: 60px; left: 85%; animation-duration: 12s; animation-delay: 1s;"></div>
+        <div class="bubble" style="width: 20px; height: 20px; left: 25%; animation-duration: 6s; animation-delay: 2s;"></div>
+        <div class="bubble" style="width: 50px; height: 50px; left: 70%; animation-duration: 10s; animation-delay: 3s;"></div>
+        <div class="bubble" style="width: 30px; height: 30px; left: 50%; animation-duration: 7s; animation-delay: 4s;"></div>
+        <div class="bubble" style="width: 45px; height: 45px; left: 5%; animation-duration: 11s; animation-delay: 5s;"></div>
+    </div>
+
+    <div class="app-container">
+        
+        <!-- HEADER -->
+        <div class="flex flex-col items-center text-center drop-shadow-md shrink-0">
+            <h2 class="title-sub uppercase tracking-widest text-cyan-200 drop-shadow-sm">Automatic</h2>
+            <h1 class="title-main text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-400 uppercase tracking-tight drop-shadow-lg">
+                Drip Campaign
+            </h1>
+        </div>
+
+        <!-- TIMELINE SECTION (Auto-distributes vertical space) -->
+        <div class="timeline-col">
+            <div class="timeline-line"></div>
+
+            <!-- DAY 1 -->
+            <div class="flex items-center w-full relative z-10">
+                <div class="w-[clamp(45px,14vw,85px)] shrink-0 flex justify-end pr-[clamp(4px,1vw,8px)]">
+                    <span class="bg-gradient-to-r from-green-400 to-green-600 text-white rounded-full px-[1.5vw] py-[0.5vh] shadow-sm badge-text">DAY 1</span>
+                </div>
+                <div class="w-[clamp(12px,2vw,16px)] shrink-0 flex justify-center z-10">
+                    <div class="w-[clamp(6px,1.2vh,12px)] h-[clamp(6px,1.2vh,12px)] bg-white rounded-full shadow-md"></div>
+                </div>
+                <div class="w-[clamp(10px,2vw,20px)] shrink-0 flex justify-center text-white/80">
+                    <i class="fa-solid fa-arrow-right text-[clamp(8px,1.2vh,14px)]"></i>
+                </div>
+                <div class="flex-grow glass-card timeline-card">
+                    <div class="icon-circle bg-green-100"><i class="fa-solid fa-comment text-day1"></i></div>
+                    <div class="flex flex-col justify-center flex-grow">
+                        <h3 class="text-day1 card-title truncate max-w-[40vw]">ENQUIRY RECEIVED</h3>
+                        <p class="card-desc">Customer submits enquiry.</p>
+                    </div>
+                    <i class="fa-solid fa-square-check text-green-500 end-icon shrink-0"></i>
+                </div>
+            </div>
+
+            <!-- DAY 3 -->
+            <div class="flex items-center w-full relative z-10">
+                <div class="w-[clamp(45px,14vw,85px)] shrink-0 flex justify-end pr-[clamp(4px,1vw,8px)]">
+                    <span class="bg-gradient-to-r from-blue-400 to-blue-600 text-white rounded-full px-[1.5vw] py-[0.5vh] shadow-sm badge-text">DAY 3</span>
+                </div>
+                <div class="w-[clamp(12px,2vw,16px)] shrink-0 flex justify-center z-10">
+                    <div class="w-[clamp(6px,1.2vh,12px)] h-[clamp(6px,1.2vh,12px)] bg-white rounded-full shadow-md"></div>
+                </div>
+                <div class="w-[clamp(10px,2vw,20px)] shrink-0 flex justify-center text-white/80">
+                    <i class="fa-solid fa-arrow-right text-[clamp(8px,1.2vh,14px)]"></i>
+                </div>
+                <div class="flex-grow glass-card timeline-card">
+                    <div class="icon-circle bg-blue-100"><i class="fa-solid fa-comment-dots text-day3"></i></div>
+                    <div class="flex flex-col justify-center flex-grow">
+                        <h3 class="text-day3 card-title truncate max-w-[40vw]">AUTOMATIC REMINDER</h3>
+                        <p class="card-desc">AI sends a friendly reminder to reconnect.</p>
+                    </div>
+                    <i class="fa-solid fa-envelope text-blue-500 end-icon shrink-0"></i>
+                </div>
+            </div>
+
+            <!-- DAY 7 -->
+            <div class="flex items-center w-full relative z-10">
+                <div class="w-[clamp(45px,14vw,85px)] shrink-0 flex justify-end pr-[clamp(4px,1vw,8px)]">
+                    <span class="bg-gradient-to-r from-purple-400 to-purple-600 text-white rounded-full px-[1.5vw] py-[0.5vh] shadow-sm badge-text">DAY 7</span>
+                </div>
+                <div class="w-[clamp(12px,2vw,16px)] shrink-0 flex justify-center z-10">
+                    <div class="w-[clamp(6px,1.2vh,12px)] h-[clamp(6px,1.2vh,12px)] bg-white rounded-full shadow-md"></div>
+                </div>
+                <div class="w-[clamp(10px,2vw,20px)] shrink-0 flex justify-center text-white/80">
+                    <i class="fa-solid fa-arrow-right text-[clamp(8px,1.2vh,14px)]"></i>
+                </div>
+                <div class="flex-grow glass-card timeline-card">
+                    <div class="icon-circle bg-purple-100"><i class="fa-solid fa-gift text-day7"></i></div>
+                    <div class="flex flex-col justify-center flex-grow">
+                        <h3 class="text-day7 card-title truncate max-w-[40vw]">AUTOMATIC OFFER</h3>
+                        <p class="card-desc">AI shares offers, benefits or info.</p>
+                    </div>
+                    <i class="fa-solid fa-tag text-purple-500 end-icon shrink-0"></i>
+                </div>
+            </div>
+
+            <!-- DAY 15 -->
+            <div class="flex items-center w-full relative z-10">
+                <div class="w-[clamp(45px,14vw,85px)] shrink-0 flex justify-end pr-[clamp(4px,1vw,8px)]">
+                    <span class="bg-gradient-to-r from-orange-400 to-orange-600 text-white rounded-full px-[1.5vw] py-[0.5vh] shadow-sm badge-text">DAY 15</span>
+                </div>
+                <div class="w-[clamp(12px,2vw,16px)] shrink-0 flex justify-center z-10">
+                    <div class="w-[clamp(6px,1.2vh,12px)] h-[clamp(6px,1.2vh,12px)] bg-white rounded-full shadow-md"></div>
+                </div>
+                <div class="w-[clamp(10px,2vw,20px)] shrink-0 flex justify-center text-white/80">
+                    <i class="fa-solid fa-arrow-right text-[clamp(8px,1.2vh,14px)]"></i>
+                </div>
+                <div class="flex-grow glass-card timeline-card">
+                    <div class="icon-circle bg-orange-100"><i class="fa-solid fa-arrow-rotate-right text-day15"></i></div>
+                    <div class="flex flex-col justify-center flex-grow">
+                        <h3 class="text-day15 card-title truncate max-w-[40vw]">RE-ENGAGEMENT</h3>
+                        <p class="card-desc">AI reconnects to keep the lead warm.</p>
+                    </div>
+                    <i class="fa-solid fa-comment-dots text-orange-500 end-icon shrink-0"></i>
+                </div>
+            </div>
+
+            <!-- DAY 30 -->
+            <div class="flex items-center w-full relative z-10">
+                <div class="w-[clamp(45px,14vw,85px)] shrink-0 flex justify-end pr-[clamp(4px,1vw,8px)]">
+                    <span class="bg-gradient-to-r from-red-400 to-red-600 text-white rounded-full px-[1.5vw] py-[0.5vh] shadow-sm badge-text">DAY 30</span>
+                </div>
+                <div class="w-[clamp(12px,2vw,16px)] shrink-0 flex justify-center z-10">
+                    <div class="w-[clamp(6px,1.2vh,12px)] h-[clamp(6px,1.2vh,12px)] bg-white rounded-full shadow-md"></div>
+                </div>
+                <div class="w-[clamp(10px,2vw,20px)] shrink-0 flex justify-center text-white/80">
+                    <i class="fa-solid fa-arrow-right text-[clamp(8px,1.2vh,14px)]"></i>
+                </div>
+                <div class="flex-grow glass-card timeline-card">
+                    <div class="icon-circle bg-red-100"><i class="fa-solid fa-phone text-day30 -rotate-12"></i></div>
+                    <div class="flex flex-col justify-center flex-grow">
+                        <h3 class="text-day30 card-title truncate max-w-[40vw]">FINAL FOLLOW-UP</h3>
+                        <p class="card-desc">AI sends the final follow-up.</p>
+                    </div>
+                    <i class="fa-solid fa-paper-plane text-red-500 end-icon shrink-0"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- DEAL CLOSED -->
+        <div class="glass-card bg-gradient-to-r from-white to-emerald-50 border-2 border-green-300 shadow-lg shrink-0 justify-center !p-[clamp(6px,1.2vh,16px)] mt-[1vh]">
+            <div class="icon-circle bg-green-100 border border-green-300"><i class="fa-solid fa-handshake text-day1"></i></div>
+            <div class="flex flex-col">
+                <h2 class="text-day1 title-sub tracking-tight flex items-center gap-1">DEAL CLOSED <i class="fa-solid fa-circle-check"></i></h2>
+                <div class="flex gap-2 mt-[0.5vh]">
+                    <span class="card-desc"><i class="fa-solid fa-check text-green-500"></i> Site Visit</span>
+                    <span class="card-desc"><i class="fa-solid fa-check text-green-500"></i> Ready</span>
+                    <span class="card-desc"><i class="fa-solid fa-check text-green-500"></i> Closed</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULTS GRID (3 Mini Blocks) -->
+        <div class="w-full bg-white/20 backdrop-blur-md rounded-[clamp(8px,1.5vh,16px)] p-[clamp(6px,1.2vh,12px)] border border-white/40 shadow-xl shrink-0 mt-[1vh]">
+            <div class="flex justify-center -mt-[clamp(12px,2.5vh,20px)] mb-[0.5vh]">
+                <span class="bg-blue-500 text-white font-bold px-[3vw] py-[0.2vh] rounded-full badge-text shadow-md border border-white">RESULT</span>
+            </div>
+            <div class="grid grid-cols-3 gap-[clamp(4px,1vw,12px)]">
+                <div class="glass-card flex-col !p-[clamp(4px,1vh,10px)] text-center !gap-[0.5vh]">
+                    <i class="fa-solid fa-arrow-rotate-right text-day3 text-[clamp(14px,2.5vh,24px)]"></i>
+                    <h3 class="text-day3 card-title leading-tight">MORE<br>FOLLOW-UPS</h3>
+                </div>
+                <div class="glass-card flex-col !p-[clamp(4px,1vh,10px)] text-center !gap-[0.5vh]">
+                    <i class="fa-solid fa-sun text-day15 text-[clamp(14px,2.5vh,24px)]"></i>
+                    <h3 class="text-day15 card-title leading-tight">MORE SOLAR<br>INSTALLS</h3>
+                </div>
+                <div class="glass-card flex-col !p-[clamp(4px,1vh,10px)] text-center !gap-[0.5vh]">
+                    <span class="text-day1 font-black text-[clamp(16px,2.8vh,28px)] leading-none">Rs</span>
+                    <h3 class="text-day1 card-title leading-tight">MORE<br>REVENUE</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI BANNER -->
+        <div class="bg-[#0b1121] border border-blue-500/40 rounded-[clamp(8px,1.5vh,16px)] p-[clamp(6px,1.2vh,12px)] flex items-center gap-[2vw] shrink-0 mt-[1vh] shadow-lg">
+            <div class="border-2 border-blue-400 rounded-md px-[1.5vw] py-[0.2vh] shadow-[inset_0_0_8px_rgba(59,130,246,0.5)]">
+                <span class="text-blue-100 font-black text-[clamp(12px,2.2vh,20px)]">AI</span>
+            </div>
+            <p class="text-white font-bold card-desc leading-tight flex-grow text-center tracking-wide">
+                AI WORKS <span class="text-yellow-400">24/7</span> TO TURN LEADS INTO <span class="text-yellow-400">PAYING CUSTOMERS.</span>
+            </p>
+            <i class="fa-solid fa-arrow-trend-up text-green-400 end-icon pr-[1vw]"></i>
+        </div>
+
+    </div>
+
+</body>
+</html>

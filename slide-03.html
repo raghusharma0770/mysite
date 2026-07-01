@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AI Lead Filtering System</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        'neon-red': '#ef4444',
+                        'neon-yellow': '#eab308',
+                        'neon-green': '#22c55e',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #070707;
+            /* Subtle dotted background grid matching the image */
+            background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px 10px;
+            color: white;
+        }
+
+        /* Base container designed to fluidly scale all inner elements */
+        .flowchart-container {
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Glassmorphic/Glow card styles */
+        .glass-card {
+            background: linear-gradient(180deg, rgba(20,20,20,0.8) 0%, rgba(10,10,10,0.9) 100%);
+            backdrop-filter: blur(10px);
+        }
+
+        /* Arrow SVG styling for crisp lines */
+        .flow-arrow-svg line {
+            stroke-width: 0.8;
+            stroke: #eab308; /* yellow-500 */
+            vector-effect: non-scaling-stroke;
+        }
+        .flow-arrow-svg polygon {
+            fill: #eab308;
+        }
+        
+        /* Mobile Scaling Safeguards */
+        @media (max-width: 480px) {
+            .flow-arrow-svg line { stroke-width: 1.5; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="flowchart-container">
+        
+        <!-- Header Section -->
+        <div class="flex flex-col items-center w-full mb-[clamp(1.5rem,4vw,2.5rem)]">
+            <!-- Funnel Icon -->
+            <div class="w-[clamp(2.5rem,6vw,3.5rem)] h-[clamp(2.5rem,6vw,3.5rem)] bg-orange-500 rounded-full flex items-center justify-center -mb-[clamp(1rem,3vw,1.5rem)] relative z-10 shadow-[0_0_20px_rgba(249,115,22,0.6)] border-2 border-black">
+                <i class="fa-solid fa-filter text-white text-[clamp(1.2rem,3vw,1.5rem)]"></i>
+            </div>
+            
+            <!-- Title -->
+            <h1 class="text-[clamp(1.5rem,5vw,3rem)] font-black text-white flex items-center gap-[clamp(4px,1vw,12px)] tracking-tight">
+                <span>🎯</span> AI <span class="text-orange-500">Lead Filtering</span>
+            </h1>
+            
+            <!-- Subtitle -->
+            <p class="text-[clamp(9px,2vw,1.1rem)] font-semibold mt-1 flex items-center justify-center gap-1.5 bg-black/50 px-4 py-1 rounded-full">
+                <i class="fa-solid fa-circle-check text-green-500"></i>
+                <span>Only Talk To Customers Who Are <span class="text-green-500">Ready To Install Solar</span></span>
+            </p>
+        </div>
+
+        <!-- Block 1: New Enquiry (Blue) -->
+        <div class="w-[85%] max-w-[800px] bg-gradient-to-r from-blue-700 via-blue-600 to-blue-500 rounded-[clamp(8px,2vw,16px)] py-[clamp(12px,2.5vw,20px)] flex items-center justify-center gap-3 relative shadow-[0_0_25px_rgba(59,130,246,0.4)] z-10 border-[1.5px] border-blue-400">
+            <div class="relative flex items-center justify-center">
+                <i class="fa-solid fa-envelope-open-text text-white text-[clamp(16px,3.5vw,28px)]"></i>
+                <span class="absolute -top-1.5 -right-2.5 bg-red-500 text-white rounded-full w-[clamp(12px,2.5vw,20px)] h-[clamp(12px,2.5vw,20px)] flex items-center justify-center text-[clamp(8px,1.5vw,12px)] font-bold border border-blue-600">1</span>
+            </div>
+            <span class="text-white font-bold text-[clamp(12px,3vw,24px)] tracking-wide">New Solar Enquiry Arrives</span>
+        </div>
+
+        <!-- Connecting Arrow Down -->
+        <div class="w-[2px] h-[clamp(15px,4vw,30px)] bg-yellow-500 relative shadow-[0_0_10px_rgba(234,179,8,0.5)]">
+            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-full w-0 h-0 border-l-[clamp(4px,1vw,6px)] border-r-[clamp(4px,1vw,6px)] border-t-[clamp(6px,1.5vw,8px)] border-l-transparent border-r-transparent border-t-yellow-500"></div>
+        </div>
+
+        <!-- Block 2: AI Engine (Purple) -->
+        <div class="w-[85%] max-w-[800px] bg-gradient-to-r from-purple-800 via-purple-600 to-purple-500 rounded-[clamp(8px,2vw,16px)] py-[clamp(12px,2.5vw,20px)] flex items-center justify-center gap-3 relative shadow-[0_0_25px_rgba(168,85,247,0.4)] z-10 border-[1.5px] border-purple-400 mt-[clamp(6px,1.5vw,8px)]">
+            <i class="fa-solid fa-robot text-white text-[clamp(16px,3.5vw,28px)]"></i>
+            <span class="text-white font-bold text-[clamp(12px,3vw,24px)] tracking-wide">AI Lead Qualification Engine</span>
+        </div>
+
+        <!-- Branching Arrows (SVG for perfect alignment) -->
+        <!-- Coordinates map to a 3-column grid with 2% gaps (Centers at 16%, 50%, 84%) -->
+        <div class="w-[98%] max-w-[1000px] flex flex-col items-center mt-[-2px] relative z-0">
+            <svg class="w-full h-[clamp(20px,5vw,40px)] flow-arrow-svg" viewBox="0 0 100 20" preserveAspectRatio="none">
+                <line x1="50" y1="0" x2="50" y2="10" />
+                <line x1="16" y1="10" x2="84" y2="10" />
+                <line x1="16" y1="10" x2="16" y2="20" />
+                <line x1="50" y1="10" x2="50" y2="20" />
+                <line x1="84" y1="10" x2="84" y2="20" />
+                
+                <!-- SVG Arrow Heads -->
+                <polygon points="16,20 15,18 17,18" />
+                <polygon points="50,20 49,18 51,18" />
+                <polygon points="84,20 83,18 85,18" />
+            </svg>
+            
+            <!-- 3 Columns Flow Output -->
+            <div class="w-full grid grid-cols-3 gap-[2%] items-stretch">
+                
+                <!-- 1. JUNK LEADS -->
+                <div class="glass-card border-[1.5px] border-red-600 rounded-[clamp(8px,2vw,20px)] shadow-[0_0_25px_rgba(220,38,38,0.25)] p-[clamp(8px,2vw,24px)] flex flex-col items-center">
+                    <h3 class="text-white font-bold text-[clamp(9px,2vw,20px)] flex items-center gap-[clamp(4px,1vw,8px)] mb-[clamp(6px,2vw,16px)]">
+                        <div class="bg-red-600 text-white rounded-full w-[clamp(14px,2.5vw,24px)] h-[clamp(14px,2.5vw,24px)] flex items-center justify-center text-[clamp(8px,1.5vw,14px)]"><i class="fa-solid fa-xmark"></i></div> 
+                        JUNK LEADS
+                    </h3>
+                    
+                    <div class="mb-[clamp(8px,2.5vw,24px)]">
+                        <span class="bg-red-600/90 text-white font-bold text-[clamp(6px,1.2vw,12px)] px-[clamp(6px,1.5vw,12px)] py-[clamp(2px,0.5vw,4px)] rounded text-center shadow-[0_0_10px_rgba(220,38,38,0.6)]">
+                            NOT A GOOD FIT
+                        </span>
+                    </div>
+                    
+                    <ul class="flex flex-col gap-[clamp(6px,1.5vw,12px)] w-full text-[clamp(7px,1.3vw,14px)] text-gray-100 font-medium tracking-tight">
+                        <li class="flex items-start gap-[clamp(4px,1vw,8px)]"><div class="shrink-0 bg-red-600 rounded-full w-[clamp(10px,1.8vw,18px)] h-[clamp(10px,1.8vw,18px)] flex items-center justify-center mt-0.5"><i class="fa-solid fa-xmark text-white text-[clamp(6px,1.2vw,12px)]"></i></div> No Budget</li>
+                        <li class="flex items-start gap-[clamp(4px,1vw,8px)]"><div class="shrink-0 bg-red-600 rounded-full w-[clamp(10px,1.8vw,18px)] h-[clamp(10px,1.8vw,18px)] flex items-center justify-center mt-0.5"><i class="fa-solid fa-xmark text-white text-[clamp(6px,1.2vw,12px)]"></i></div> Not Interested</li>
+                        <li class="flex items-start gap-[clamp(4px,1vw,8px)]"><div class="shrink-0 bg-red-600 rounded-full w-[clamp(10px,1.8vw,18px)] h-[clamp(10px,1.8vw,18px)] flex items-center justify-center mt-0.5"><i class="fa-solid fa-xmark text-white text-[clamp(6px,1.2vw,12px)]"></i></div> No Roof Space</li>
+                    </ul>
+                    
+                    <div class="mt-auto pt-[clamp(8px,3vw,24px)]">
+                        <div class="border-[1.5px] border-red-600 rounded-full w-[clamp(24px,4.5vw,40px)] h-[clamp(24px,4.5vw,40px)] flex items-center justify-center shadow-[0_0_15px_rgba(220,38,38,0.4)]">
+                            <i class="fa-solid fa-trash-can text-red-500 text-[clamp(10px,2vw,18px)]"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. WARM LEADS -->
+                <div class="glass-card border-[1.5px] border-yellow-500 rounded-[clamp(8px,2vw,20px)] shadow-[0_0_25px_rgba(234,179,8,0.25)] p-[clamp(8px,2vw,24px)] flex flex-col items-center">
+                    <h3 class="text-white font-bold text-[clamp(9px,2vw,20px)] flex items-center gap-[clamp(4px,1vw,8px)] mb-[clamp(6px,2vw,16px)]">
+                        <div class="bg-yellow-500 text-black rounded-full w-[clamp(14px,2.5vw,24px)] h-[clamp(14px,2.5vw,24px)] flex items-center justify-center text-[clamp(8px,1.5vw,14px)]"><i class="fa-solid fa-exclamation"></i></div> 
+                        WARM LEADS
+                    </h3>
+                    
+                    <div class="flex flex-col gap-1 mb-[clamp(8px,2.5vw,24px)] items-center">
+                        <span class="bg-yellow-500/90 text-black font-bold text-[clamp(6px,1.2vw,12px)] px-[clamp(6px,1.5vw,12px)] py-[clamp(2px,0.5vw,4px)] rounded text-center shadow-[0_0_10px_rgba(234,179,8,0.6)]">
+                            POTENTIAL FUTURE
+                        </span>
+                        <span class="bg-yellow-500/90 text-black font-bold text-[clamp(6px,1.2vw,12px)] px-[clamp(6px,1.5vw,12px)] py-[clamp(2px,0.5vw,4px)] rounded text-center shadow-[0_0_10px_rgba(234,179,8,0.6)]">
+                            CUSTOMER
+                        </span>
+                    </div>
+                    
+                    <ul class="flex flex-col gap-[clamp(6px,1.5vw,12px)] w-full text-[clamp(7px,1.3vw,14px)] text-gray-100 font-medium tracking-tight">
+                        <li class="flex items-start gap-[clamp(4px,1vw,8px)]"><div class="shrink-0 bg-yellow-500 rounded-full w-[clamp(10px,1.8vw,18px)] h-[clamp(10px,1.8vw,18px)] flex items-center justify-center mt-0.5"><i class="fa-solid fa-check text-black text-[clamp(6px,1.2vw,12px)]"></i></div> Interested In Solar</li>
+                        <li class="flex items-start gap-[clamp(4px,1vw,8px)]"><div class="shrink-0 bg-yellow-500 rounded-full w-[clamp(10px,1.8vw,18px)] h-[clamp(10px,1.8vw,18px)] flex items-center justify-center mt-0.5"><i class="fa-solid fa-check text-black text-[clamp(6px,1.2vw,12px)]"></i></div> Not Ready Yet</li>
+                        <li class="flex items-start gap-[clamp(4px,1vw,8px)]"><div class="shrink-0 bg-yellow-500 rounded-full w-[clamp(10px,1.8vw,18px)] h-[clamp(10px,1.8vw,18px)] flex items-center justify-center mt-0.5"><i class="fa-solid fa-check text-black text-[clamp(6px,1.2vw,12px)]"></i></div> AI Automatically Follows Up</li>
+                        <li class="flex items-start gap-[clamp(4px,1vw,8px)]"><div class="shrink-0 bg-yellow-500 rounded-full w-[clamp(10px,1.8vw,18px)] h-[clamp(10px,1.8vw,18px)] flex items-center justify-center mt-0.5"><i class="fa-solid fa-check text-black text-[clamp(6px,1.2vw,12px)]"></i></div> Nurtures Lead Until Ready To Buy</li>
+                    </ul>
+                    
+                    <div class="mt-auto pt-[clamp(8px,3vw,24px)]">
+                        <div class="border-[1.5px] border-yellow-500 rounded-full w-[clamp(24px,4.5vw,40px)] h-[clamp(24px,4.5vw,40px)] flex items-center justify-center shadow-[0_0_15px_rgba(234,179,8,0.4)]">
+                            <i class="fa-regular fa-user text-yellow-500 text-[clamp(10px,2vw,18px)]"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. HOT LEADS -->
+                <div class="glass-card border-[1.5px] border-green-500 rounded-[clamp(8px,2vw,20px)] shadow-[0_0_25px_rgba(34,197,94,0.25)] p-[clamp(8px,2vw,24px)] flex flex-col items-center">
+                    <h3 class="text-white font-bold text-[clamp(9px,2vw,20px)] flex items-center gap-[clamp(4px,1vw,8px)] mb-[clamp(6px,2vw,16px)]">
+                        <div class="bg-green-500 text-black rounded-full w-[clamp(14px,2.5vw,24px)] h-[clamp(14px,2.5vw,24px)] flex items-center justify-center text-[clamp(8px,1.5vw,14px)]"><i class="fa-solid fa-check"></i></div> 
+                        HOT LEADS
+                    </h3>
+                    
+                    <div class="flex flex-col gap-1 mb-[clamp(8px,2.5vw,24px)] items-center">
+                        <span class="bg-green-600/90 text-white font-bold text-[clamp(6px,1.2vw,12px)] px-[clamp(6px,1.5vw,12px)] py-[clamp(2px,0.5vw,4px)] rounded text-center flex items-center gap-1 shadow-[0_0_10px_rgba(34,197,94,0.6)]">
+                           <i class="fa-solid fa-bolt text-yellow-300"></i> READY TO INSTALL
+                        </span>
+                        <span class="bg-green-600/90 text-white font-bold text-[clamp(6px,1.2vw,12px)] px-[clamp(6px,1.5vw,12px)] py-[clamp(2px,0.5vw,4px)] rounded text-center shadow-[0_0_10px_rgba(34,197,94,0.6)]">
+                           SOLAR
+                        </span>
+                    </div>
+                    
+                    <ul class="flex flex-col gap-[clamp(6px,1.5vw,12px)] w-full text-[clamp(7px,1.3vw,14px)] text-gray-100 font-medium tracking-tight">
+                        <li class="flex items-start gap-[clamp(4px,1vw,8px)]"><div class="shrink-0 bg-green-500 rounded-full w-[clamp(10px,1.8vw,18px)] h-[clamp(10px,1.8vw,18px)] flex items-center justify-center mt-0.5"><i class="fa-solid fa-check text-black text-[clamp(6px,1.2vw,12px)]"></i></div> Ready To Install Solar</li>
+                        <li class="flex items-start gap-[clamp(4px,1vw,8px)]"><div class="shrink-0 bg-green-500 rounded-full w-[clamp(10px,1.8vw,18px)] h-[clamp(10px,1.8vw,18px)] flex items-center justify-center mt-0.5"><i class="fa-solid fa-check text-black text-[clamp(6px,1.2vw,12px)]"></i></div> Team Notified Instantly</li>
+                        <li class="flex items-start gap-[clamp(4px,1vw,8px)]"><div class="shrink-0 bg-green-500 rounded-full w-[clamp(10px,1.8vw,18px)] h-[clamp(10px,1.8vw,18px)] flex items-center justify-center mt-0.5"><i class="fa-solid fa-check text-black text-[clamp(6px,1.2vw,12px)]"></i></div> High Purchase Intent</li>
+                        <li class="flex items-start gap-[clamp(4px,1vw,8px)]"><div class="shrink-0 bg-green-500 rounded-full w-[clamp(10px,1.8vw,18px)] h-[clamp(10px,1.8vw,18px)] flex items-center justify-center mt-0.5"><i class="fa-solid fa-check text-black text-[clamp(6px,1.2vw,12px)]"></i></div> Fast Deal Closing</li>
+                    </ul>
+                    
+                    <div class="mt-auto pt-[clamp(8px,3vw,24px)]">
+                        <div class="border-[1.5px] border-green-500 rounded-full w-[clamp(24px,4.5vw,40px)] h-[clamp(24px,4.5vw,40px)] flex items-center justify-center shadow-[0_0_15px_rgba(34,197,94,0.4)]">
+                            <i class="fa-solid fa-crosshairs text-green-500 text-[clamp(10px,2vw,18px)]"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Result Bottom Block -->
+        <div class="w-[98%] max-w-[1000px] glass-card border-[1.5px] border-green-600 rounded-[clamp(10px,2vw,20px)] shadow-[0_0_30px_rgba(34,197,94,0.2)] p-[clamp(12px,2.5vw,24px)] mt-[clamp(12px,3vw,30px)] flex flex-row items-center justify-between gap-[clamp(12px,2vw,30px)] relative">
+            
+            <!-- Left Side (Result Label) -->
+            <div class="flex flex-col md:flex-row items-center gap-[clamp(6px,1vw,12px)] shrink-0 pr-[clamp(8px,2vw,24px)] border-r-[1.5px] border-green-800/60">
+                <i class="fa-solid fa-bullseye text-red-500 text-[clamp(20px,4vw,36px)] drop-shadow-[0_0_10px_rgba(239,68,68,0.5)]"></i>
+                <span class="text-green-500 font-black text-[clamp(14px,3vw,26px)] tracking-wide">RESULT:</span>
+            </div>
+            
+            <!-- Right Side (Summary) -->
+            <div class="flex flex-col flex-grow justify-center gap-[clamp(8px,1.5vw,16px)] w-full">
+                <p class="text-white font-bold text-[clamp(12px,2.2vw,22px)] text-left leading-tight">
+                    Your Team Talks Only To <span class="text-green-500">Ready-To-Install Solar</span> Customers
+                </p>
+                <div class="flex flex-row flex-wrap items-center justify-start gap-x-[clamp(12px,2.5vw,30px)] gap-y-2 w-full text-[clamp(8px,1.4vw,15px)] font-semibold text-gray-200">
+                    <span class="flex items-center gap-1.5 whitespace-nowrap"><i class="fa-regular fa-clock text-green-500"></i> Save More Time</span>
+                    <span class="flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-user-group text-green-500"></i> Focus On High-Quality Leads</span>
+                    <span class="flex items-center gap-1.5 whitespace-nowrap"><i class="fa-solid fa-arrow-trend-up text-green-500"></i> Close More Deals</span>
+                </div>
+            </div>
+            
+        </div>
+
+    </div>
+
+</body>
+</html>

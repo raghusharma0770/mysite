@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Solar Business On Autopilot</title>
+    
+    <link rel="manifest" href="manifest.json">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --brand-blue: #0044ff;
+            --brand-dark: #0f172a;
+            --bg-light: #f0f7ff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* -------------------------------------------------------------
+           GLOBAL: Forces Absolute Full Screen, NO Scrolling ever
+           ------------------------------------------------------------- */
+        body, html {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--brand-dark);
+            width: 100vw;
+            height: 100vh; 
+            height: 100dvh; 
+            overflow: hidden; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* -------------------------------------------------------------
+           MOBILE FIRST (Portrait Single Screen Native App Feel)
+           ------------------------------------------------------------- */
+        .cover-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            max-width: none;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(180deg, #ffffff 0%, var(--bg-light) 60%, #e0f2fe 100%);
+            overflow: hidden;
+            border-radius: 0; 
+            box-shadow: none;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .cover-wrapper:active { transform: scale(0.98); }
+
+        .hero-banner {
+            position: relative;
+            flex: 0 0 36dvh; 
+            background-image: url('https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?q=80&w=2072&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center 75%; 
+        }
+
+        .hero-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(255,255,255,1) 0%, rgba(255,255,255,0.85) 55%, rgba(255,255,255,0) 100%);
+        }
+
+        .hero-bottom-mask {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: auto;
+            z-index: 10;
+        }
+
+        .hero-text-content {
+            position: absolute;
+            top: max(3vh, 15px);
+            left: max(4vw, 20px);
+            z-index: 20;
+            max-width: 85%;
+        }
+
+        .title-font {
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            line-height: 1.05;
+            letter-spacing: -0.05em;
+        }
+        
+        .main-title-1 { font-size: clamp(1.8rem, 9vw, 3.5rem); color: #111827; margin-bottom: 2px;}
+        .main-title-2 { font-size: clamp(1.8rem, 9vw, 3.5rem); color: #0055ff; }
+
+        .hero-desc {
+            font-size: clamp(0.85rem, 3.5vw, 1.1rem);
+            line-height: 1.35;
+            color: #111827;
+            margin-top: min(1.5vh, 12px);
+            max-width: 80%;
+            font-weight: 600;
+        }
+
+        .yellow-divider {
+            display: flex;
+            align-items: center;
+            margin: min(1.5vh, 10px) 0;
+            gap: 5px;
+        }
+
+        .yellow-line { height: 4px; width: min(15vw, 60px); background-color: #fbbf24; border-radius: 2px; }
+        .yellow-dot { height: 6px; width: 6px; background-color: #fbbf24; border-radius: 50%; }
+
+        .content-area {
+            position: relative;
+            z-index: 20;
+            flex: 1; 
+            margin-top: -3dvh; 
+            padding: 0 max(4vw, 15px) max(2dvh, 12px); 
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end; 
+        }
+        
+        .content-area-inner {
+            display: flex;
+            flex-direction: column;
+            gap: min(1.2dvh, 10px); 
+            width: 100%;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: min(2.5dvh, 24px); 
+            padding: min(1.5dvh, 14px) min(4vw, 16px); 
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0,0,0,0.02);
+            border: 1px solid rgba(255, 255, 255, 1);
+        }
+
+        .scale-card { display: flex; align-items: center; gap: min(4vw, 15px); }
+        .app-icon-3d {
+            width: min(10.5dvh, 90px); 
+            height: min(10.5dvh, 90px); 
+            background: linear-gradient(135deg, #38bdf8 0%, #0284c7 50%, #0369a1 100%);
+            border-radius: min(2.5dvh, 22px);
+            box-shadow: inset 0 4px 10px rgba(255,255,255,0.4), inset 0 -4px 10px rgba(0,0,0,0.2), 0 15px 25px -5px rgba(2, 132, 199, 0.4);
+            position: relative;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .app-icon-sun { position: absolute; top: 12%; left: 15%; color: #fbbf24; font-size: min(3dvh, 24px); filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.8)); }
+        .app-icon-panel { font-size: min(4.5dvh, 40px); color: white; z-index: 2; transform: perspective(100px) rotateX(10deg); filter: drop-shadow(0 10px 10px rgba(0,0,0,0.3)); margin-top: 10%; }
+        .app-icon-leaf { position: absolute; bottom: 12%; right: 12%; color: #4ade80; font-size: min(2.5dvh, 20px); z-index: 3; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4)); }
+
+        .scale-h3 { font-size: min(4vw, 16px); color: #1f2937; font-weight: 700; line-height: 1;}
+        .scale-number { font-family: 'Montserrat', sans-serif; font-size: clamp(2rem, 9vw, 3rem); color: #0044ff; font-weight: 800; line-height: 1; letter-spacing: -0.05em; margin: 2px 0;}
+        .scale-desc { font-size: min(3.2vw, 13px); font-weight: 700; color: #111827; line-height: 1.2;}
+
+        .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; position: relative; }
+        .features-grid::before, .features-grid::after { content: ''; position: absolute; top: 15%; bottom: 15%; width: 1px; background: linear-gradient(to bottom, transparent, #e2e8f0, transparent); }
+        .features-grid::before { left: 33.33%; }
+        .features-grid::after { left: 66.66%; }
+        .feature-col { display: flex; flex-direction: column; align-items: center; text-align: center; }
+        
+        .feature-circle-outer { width: min(6dvh, 46px); height: min(6dvh, 46px); border-radius: 50%; background: #ffffff; border: 2.5px solid #1e3a8a; display: flex; justify-content: center; align-items: center; margin-bottom: min(1vh, 6px); box-shadow: 0 4px 10px rgba(30, 58, 138, 0.15); }
+        .feature-circle-inner { width: min(4.2dvh, 34px); height: min(4.2dvh, 34px); border-radius: 50%; background: #1e3a8a; display: flex; justify-content: center; align-items: center; font-size: min(1.8dvh, 16px); }
+        .feat-1 .feature-circle-inner i { color: #fbbf24; } 
+        .feat-2 .feature-circle-inner i { color: #f97316; } 
+        .feat-3 .feature-circle-inner i { color: #ffffff; }
+        .feat-text-dark { font-weight: 700; color: #111827; font-size: clamp(10px, 2.5vw, 12px); line-height: 1.2;}
+        .feat-text-blue { font-weight: 700; color: #0055ff; font-size: clamp(10px, 2.5vw, 12px); line-height: 1.2;}
+
+        .founder-layout { display: flex; align-items: center; gap: 15px; position: relative; overflow: hidden; padding: min(1.2dvh, 10px) min(4vw, 20px); }
+        .founder-img-wrapper { width: min(7dvh, 55px); height: min(7dvh, 55px); border-radius: 50%; padding: 2px; background: linear-gradient(135deg, #0055ff, #00aaff); flex-shrink: 0; box-shadow: 0 5px 15px rgba(0, 85, 255, 0.3); }
+        .founder-img-wrapper img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid white; }
+        
+        .founder-text-wrap { z-index: 10; }
+        .founder-name { font-size: min(4.5vw, 20px); font-weight: 700; color: #111827; line-height: 1; margin-bottom: 2px; }
+        .founder-title { font-size: min(2.8vw, 12px); font-weight: 500; color: #374151; margin-bottom: min(0.8dvh, 5px); }
+        .founder-title span { color: #0055ff; font-weight: 600; }
+        
+        .trust-box { border-top: 1px solid #e5e7eb; padding-top: min(0.8dvh, 6px); display: flex; align-items: center; gap: 6px; }
+        .verified-badge { display: inline-flex; align-items: center; color: #0055ff; font-size: min(3.5vw, 13px); }
+        .trust-text { font-size: min(2.5vw, 10px); font-weight: 800; color: #1f2937; line-height: 1.1; margin-left: 2px;}
+        .trust-subtext { font-weight: 500; color: #4b5563; }
+
+        .chart-graphic { position: absolute; right: 0; bottom: 0; width: min(25vw, 100px); height: 100%; opacity: 0.15; pointer-events: none; }
+
+        .btn-cta {
+            background: linear-gradient(90deg, #0033cc 0%, #0055ff 50%, #0033cc 100%);
+            color: white;
+            border-radius: 50px;
+            padding: min(1.2dvh, 10px) min(4vw, 18px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 800;
+            font-size: min(3.2vw, 13px);
+            letter-spacing: 0.05em;
+            box-shadow: 0 10px 20px -5px rgba(0, 85, 255, 0.5), inset 0 2px 4px rgba(255,255,255,0.3);
+            margin: min(0.5dvh, 5px) 0 0 0;
+            flex-shrink: 0;
+        }
+        .btn-icon-circle { width: min(4.5dvh, 30px); height: min(4.5dvh, 30px); border-radius: 50%; display: flex; justify-content: center; align-items: center; }
+        .btn-play { border: 2px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.1); }
+        .btn-arrow { background: white; color: #0044ff; font-size: min(4vw, 13px); }
+
+        .bg-swirl {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg"><path fill="%23bae6fd" fill-opacity="0.2" d="M439.5,671.5C313.1,659.1,196.2,569.1,142,453.5C88.6,339.7,85.6,201.2,165.5,103.5C246.5,4.5,394-19.5,510.5,30C627.5,79.8,705.8,187.5,744.5,304.5C784,424,756.2,560.8,662.5,640C571.2,717,458.2,673.3,439.5,671.5Z" transform="translate(10, 100) scale(1.2)"/></svg>');
+            background-size: cover;
+            background-position: center bottom;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* -------------------------------------------------------------
+           DESKTOP/LAPTOP (Fullscreen Split Layout)
+           ------------------------------------------------------------- */
+        @media (min-width: 992px) {
+            .cover-wrapper { flex-direction: row; }
+            .hero-banner { flex: 0 0 50vw; height: 100%; background-position: center right 10%; }
+            .hero-bottom-mask { display: none; } 
+            
+            .hero-gradient { background: linear-gradient(90deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0) 100%); }
+            .hero-text-content { top: 50%; transform: translateY(-50%); left: 6vw; max-width: 40vw; }
+            .main-title-1, .main-title-2 { font-size: clamp(3rem, 5vw, 4.5rem); line-height: 1;}
+            .hero-desc { font-size: clamp(1.1rem, 1.5vw, 1.35rem); max-width: 30vw; margin-top: 3vh; line-height: 1.5;}
+            .yellow-divider { margin: 3vh 0; }
+            .yellow-line { width: 80px; height: 5px; }
+
+            .content-area {
+                flex: 0 0 50vw; height: 100%; margin-top: 0; padding: 5vh 5vw; justify-content: center;
+                background: linear-gradient(135deg, rgba(240, 247, 255, 0.4), rgba(224, 242, 254, 0.95)); 
+                border-left: 2px solid rgba(255, 255, 255, 0.8);
+                box-shadow: -15px 0 40px -10px rgba(0, 0, 0, 0.1), inset 1px 0 0 white; 
+            }
+            .content-area-inner { max-width: 600px; margin: 0 auto; gap: min(4vh, 35px); z-index: 10; }
+            .glass-card { padding: 30px; border-radius: 32px;}
+            .scale-card { padding: 25px 35px; gap: 30px;}
+            .scale-h3 { font-size: 22px; }
+            .scale-number { font-size: clamp(3rem, 5vw, 75px); }
+            .scale-desc { font-size: 16px; }
+            .app-icon-3d { width: 140px; height: 140px; border-radius: 36px; }
+            .app-icon-panel { font-size: 70px; margin-top: 20px;}
+            .app-icon-sun { font-size: 40px; }
+            .app-icon-leaf { font-size: 36px; bottom: 15px; right: 15px;}
+            
+            .feature-circle-outer { width: 80px; height: 80px; margin-bottom: 15px; border-width: 4px;}
+            .feature-circle-inner { width: 62px; height: 62px; font-size: 28px;}
+            .feat-text-dark, .feat-text-blue { font-size: 16px; }
+            
+            .founder-layout { padding: 20px 30px; }
+            .founder-img-wrapper { width: 95px; height: 95px; padding: 4px;}
+            .founder-name { font-size: 28px; margin-bottom: 4px;}
+            .founder-title { font-size: 16px; margin-bottom: 12px; }
+            .trust-box { padding-top: 12px; gap: 10px;}
+            .verified-badge { font-size: 16px; }
+            .trust-text { font-size: 14px; margin-left: 2px; }
+            .chart-graphic { width: 160px; }
+            
+            .btn-cta { padding: 22px 35px; font-size: 16px; margin-top: 5px; border-radius: 100px;}
+            .btn-icon-circle { width: 50px; height: 50px; }
+            .btn-arrow { font-size: 20px; }
+            
+            .bg-swirl { height: 100%; background-size: cover; background-position: left center; opacity: 0.35; }
+        }
+
+        /* -------------------------------------------------------------
+           PRESENTATION DECK OVERLAY STYLES
+           ------------------------------------------------------------- */
+        #deck-container {
+            display: none;
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100dvh;
+            background-color: #000;
+            z-index: 99999;
+        }
+
+        #slide-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Nav Buttons - Smaller for mobile by default */
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px; /* Scaled down for mobile */
+            height: 36px; /* Scaled down for mobile */
+            background: rgba(0, 0, 0, 0.65); 
+            backdrop-filter: blur(8px);
+            border: 1.5px solid rgba(255, 255, 255, 0.4); 
+            color: #ffffff; 
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 100000;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4), inset 0 0 8px rgba(255,255,255,0.1);
+        }
+
+        /* Larger on Desktop */
+        @media (min-width: 768px) {
+            .nav-btn {
+                width: 44px;
+                height: 44px;
+            }
+        }
+
+        .nav-btn:hover {
+            background: rgba(0, 0, 0, 0.9);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .nav-btn:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        #prev-btn { left: 15px; }
+        #next-btn { right: 15px; }
+
+        /* Slide Number System (Moved to Top Right) */
+        #slide-counter {
+            position: absolute;
+            top: 20px;
+            right: 20px; /* Changed from left to right */
+            background: rgba(0, 0, 0, 0.65);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 2px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(8px);
+            z-index: 100000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        #slide-counter:hover {
+            background: rgba(255, 0, 0, 0.8); 
+        }
+
+        /* Small Mute Button (Bottom Right) */
+        #mute-btn {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 32px;
+            height: 32px;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 100000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: all 0.2s ease;
+            font-size: 13px;
+        }
+
+        #mute-btn:hover {
+            background: rgba(0, 0, 0, 0.9);
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cover-wrapper" onclick="startPresentation()">
+        
+        <div class="bg-swirl"></div>
+
+        <div class="hero-banner">
+            <div class="hero-gradient"></div>
+            
+            <div class="hero-text-content">
+                <h1 class="title-font main-title-1">SOLAR BUSINESS</h1>
+                <h2 class="title-font main-title-2">ON AUTOPILOT</h2>
+                
+                <div class="yellow-divider">
+                    <div class="yellow-line"></div>
+                    <div class="yellow-dot"></div>
+                </div>
+                
+                <p class="hero-desc">
+                    AI Automation That Generates, Qualifies & Closes More Solar Deals For You – 
+                    <span class="text-[#0055ff] font-bold">Automatically!</span>
+                </p>
+            </div>
+
+            <svg class="hero-bottom-mask" viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <path d="M0,60 C320,120 420,0 720,40 C1020,80 1120,10 1440,60 L1440,120 L0,120 Z" fill="#f0f7ff" />
+                <path d="M0,60 C320,120 420,0 720,40 C1020,80 1120,10 1440,60 L1440,120 L0,120 Z" fill="rgba(255,255,255,0.6)" transform="translate(0, -10)" />
+            </svg>
+        </div>
+
+        <div class="content-area">
+            <div class="content-area-inner">
+                
+                <div class="glass-card scale-card">
+                    <div class="app-icon-3d">
+                        <i class="fa-solid fa-sun app-icon-sun"></i>
+                        <i class="fa-solid fa-solar-panel app-icon-panel"></i>
+                        <i class="fa-solid fa-leaf app-icon-leaf"></i>
+                    </div>
+                    <div>
+                        <h3 class="scale-h3">Scale To</h3>
+                        <div class="scale-number">100-500</div>
+                        <p class="scale-desc">Solar Installations<br>Per Month</p>
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <div class="features-grid">
+                        <div class="feature-col feat-1">
+                            <div class="feature-circle-outer">
+                                <div class="feature-circle-inner shadow-inner">
+                                    <i class="fa-solid fa-bolt-lightning"></i>
+                                </div>
+                            </div>
+                            <span class="feat-text-dark">Instant</span>
+                            <span class="feat-text-blue">Response</span>
+                        </div>
+                        <div class="feature-col feat-2">
+                            <div class="feature-circle-outer">
+                                <div class="feature-circle-inner shadow-inner">
+                                    <i class="fa-solid fa-gear"></i>
+                                </div>
+                            </div>
+                            <span class="feat-text-dark">Automated</span>
+                            <span class="feat-text-blue">Follow-up</span>
+                        </div>
+                        <div class="feature-col feat-3">
+                            <div class="feature-circle-outer">
+                                <div class="feature-circle-inner shadow-inner">
+                                    <i class="fa-solid fa-bullseye"></i>
+                                </div>
+                            </div>
+                            <span class="feat-text-dark">Qualified</span>
+                            <span class="feat-text-blue">Leads Only</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card founder-layout">
+                    <div class="founder-img-wrapper">
+                        <img src="komal.jpeg" onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=200&auto=format&fit=crop'" alt="Komal">
+                    </div>
+                    
+                    <div class="founder-text-wrap">
+                        <h3 class="founder-name">Komal</h3>
+                        <p class="founder-title">Founder   <span>Digital Dynamic</span></p>
+                        
+                        <div class="trust-box">
+                            <div class="verified-badge">
+                                <i class="fa-solid fa-shield-check"></i>
+                            </div>
+                            <p class="trust-text">
+                                Trusted by 1000+<br>
+                                <span class="trust-subtext">Solar Business Owners</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <svg class="chart-graphic" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <path d="M10,80 L90,20 M85,15 L95,20 L90,25" stroke="#0055ff" stroke-width="2" fill="none"/>
+                        <rect x="70" y="30" width="8" height="60" fill="#0055ff" rx="2"/>
+                        <rect x="55" y="45" width="8" height="45" fill="#0055ff" rx="2"/>
+                        <rect x="40" y="65" width="8" height="25" fill="#0055ff" rx="2"/>
+                        <rect x="25" y="75" width="8" height="15" fill="#0055ff" rx="2"/>
+                        <circle cx="20" cy="20" r="10" stroke="#0055ff" stroke-width="1.5" fill="none" stroke-dasharray="2 2"/>
+                    </svg>
+                </div>
+
+                <div class="btn-cta">
+                    <div class="btn-icon-circle btn-play">
+                        <i class="fa-solid fa-play ml-[2px]"></i>
+                    </div>
+                    <span>SEE SOLAR AUTOMATION LIVE</span>
+                    <div class="btn-icon-circle btn-arrow">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="deck-container">
+        <iframe id="slide-frame"></iframe>
+
+        <audio id="slide-audio"></audio>
+
+        <div id="slide-counter" onclick="closePresentation(event)" title="Click to Exit Presentation">
+            1/11
+        </div>
+
+        <button id="mute-btn" onclick="toggleMute(event)" title="Mute/Unmute Audio">
+            <i class="fa-solid fa-volume-high"></i>
+        </button>
+
+        <button id="prev-btn" class="nav-btn" onclick="navigateSlide(-1, event)">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button id="next-btn" class="nav-btn" onclick="navigateSlide(1, event)">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <script>
+        // Setup Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('Service Worker registered!', reg))
+                    .catch(err => console.error('Service Worker registration failed:', err));
+            });
+        }
+        
+        // PWA Installation Logic with better troubleshooting alerts
+        let deferredPrompt;
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            console.log("PWA install prompt is ready.");
+        });
+
+        window.triggerPWAInstall = async () => {
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+            if (isStandalone) {
+                alert("The app is already installed on your device!");
+                return;
+            }
+
+            const isIos = /iphone|ipad|ipod/.test(window.navigator.userAgent.toLowerCase());
+            if (isIos) {
+                alert("To install on iOS: \n1. Tap the 'Share' icon at the bottom of Safari.\n2. Scroll down and tap 'Add to Home Screen'.");
+                return;
+            }
+
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                console.log(`User response to install prompt: ${outcome}`);
+                deferredPrompt = null;
+            } else {
+                // FIXED: Gives better explanation if the prompt is not ready.
+                alert("Installation prompt not ready.\n\nTroubleshooting:\n1. Ensure you are on a live HTTPS link or localhost.\n2. Ensure your manifest.json has icons.\n3. Clear browser cache and try again.\n4. You may already have it installed.");
+            }
+        };   
+
+        // Presentation Logic Controller
+        const totalSlides = 11;
+        let currentSlideIndex = 1;
+        
+        const deckContainer = document.getElementById('deck-container');
+        const slideFrame = document.getElementById('slide-frame');
+        const slideAudio = document.getElementById('slide-audio');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+
+        function startPresentation() {
+            deckContainer.style.display = 'block';
+            loadSlideData(1);
+        }
+
+       function loadSlideData(index) {
+            currentSlideIndex = index;
+            const formattedNum = String(currentSlideIndex).padStart(2, '0');
+            
+            slideFrame.src = `slide-${formattedNum}.html`;
+            slideAudio.src = `audio/slide-${formattedNum}.m4a`;
+            
+            slideAudio.play().catch(err => {
+                console.warn("Audio autoplay blocked by browser or file missing.", err);
+            });
+
+            document.getElementById('slide-counter').innerText = `${currentSlideIndex}/${totalSlides}`;
+
+            prevBtn.disabled = (currentSlideIndex === 1);
+            nextBtn.disabled = (currentSlideIndex === totalSlides);
+        }
+
+        function navigateSlide(direction, event) {
+            if (event) event.stopPropagation();
+
+            const newIndex = currentSlideIndex + direction;
+            if (newIndex >= 1 && newIndex <= totalSlides) {
+                loadSlideData(newIndex);
+            }
+        }
+
+        // NEW function for Muting/Unmuting Audio
+        function toggleMute(event) {
+            if (event) event.stopPropagation();
+            
+            const audio = document.getElementById('slide-audio');
+            const muteIcon = document.querySelector('#mute-btn i');
+            
+            audio.muted = !audio.muted;
+            
+            if (audio.muted) {
+                muteIcon.classList.remove('fa-volume-high');
+                muteIcon.classList.add('fa-volume-xmark');
+            } else {
+                muteIcon.classList.remove('fa-volume-xmark');
+                muteIcon.classList.add('fa-volume-high');
+            }
+        }
+
+        function closePresentation(event) {
+            if (event) event.stopPropagation();
+            deckContainer.style.display = 'none';
+            
+            slideAudio.pause();
+            slideAudio.currentTime = 0;
+            slideFrame.src = '';
+        }
+
+        slideAudio.addEventListener('ended', () => {
+            if (currentSlideIndex < totalSlides) {
+                navigateSlide(1);
+            }
+        });
+    </script>
+</body>
+</html>

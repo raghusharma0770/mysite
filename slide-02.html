@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- 1. The Crucial Responsiveness Meta Tag -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revenue Loss Dashboard</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts: Montserrat for bold headers, Inter for text -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            bg: '#030a14',
+                            purple: '#9d4edd',
+                            blue: '#1e90ff',
+                            cyan: '#00e5ff',
+                            yellow: '#ffcc00',
+                            red: '#ff0000',
+                            panel: '#081426'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 2. Base Styles (No-Scroll Lock) */
+        body {
+            background-color: #030a14;
+            color: white;
+            /* Forces body to exactly 100% of the viewport height and prevents all scrolling */
+            height: 100dvh;
+            width: 100vw;
+            overflow: hidden; 
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            
+            /* Faint Dark Blue Grid Background */
+            background-image: 
+                linear-gradient(rgba(30, 144, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(30, 144, 255, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* 3. Fluid Container */
+        .fluid-container {
+            width: 100%;
+            height: 100%;
+            max-width: 1200px;
+            /* Prevents it from stretching awkwardly on very tall screens */
+            max-height: 900px; 
+            margin: 0 auto;
+            padding: 2%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            
+            /* Magic CSS: Establishes a container for relative fluid typography */
+            container-type: size;
+        }
+
+        /* 4. Flexible Relative Typography & Sizing (Shrinks to fit any screen) */
+        /* Using cqmin (Container Query Minimum) ensuring it scales by width on mobile and height on desktop */
+        .text-title { font-size: clamp(18px, 4.5cqmin, 42px); line-height: 1.1; }
+        .text-subtitle { font-size: clamp(12px, 2.5cqmin, 26px); }
+        .text-card-h { font-size: clamp(8px, 1.8cqmin, 19px); }
+        .text-banner { font-size: clamp(10px, 2cqmin, 20px); }
+        .text-huge { font-size: clamp(24px, 5.5cqmin, 52px); }
+        .text-card-p { font-size: clamp(8px, 1.5cqmin, 17px); }
+        
+        .icon-lg { font-size: clamp(16px, 4cqmin, 42px); }
+        .icon-sm { font-size: clamp(12px, 2.5cqmin, 24px); }
+        
+        .circle-lg { width: clamp(35px, 8cqmin, 85px); height: clamp(35px, 8cqmin, 85px); }
+        .circle-sm { width: clamp(25px, 5cqmin, 50px); height: clamp(25px, 5cqmin, 50px); }
+        
+        .badge-size { width: clamp(18px, 3.5cqmin, 32px); height: clamp(18px, 3.5cqmin, 32px); font-size: clamp(9px, 1.5cqmin, 14px); }
+        .gap-fluid { gap: clamp(4px, 1.5cqmin, 24px); }
+        .p-fluid { padding: clamp(8px, 2cqmin, 32px); }
+
+        /* Card Visual Styles */
+        .card-purple { border: 2px solid #9d4edd; box-shadow: 0 0 15px rgba(157, 78, 221, 0.15), inset 0 0 10px rgba(157, 78, 221, 0.1); }
+        .card-blue { border: 2px solid #1e90ff; box-shadow: 0 0 15px rgba(30, 144, 255, 0.15), inset 0 0 10px rgba(30, 144, 255, 0.1); }
+        .card-cyan { border: 2px solid #00e5ff; box-shadow: 0 0 15px rgba(0, 229, 255, 0.15), inset 0 0 10px rgba(0, 229, 255, 0.1); }
+        .card-yellow { border: 2px solid #ffcc00; box-shadow: 0 0 15px rgba(255, 204, 0, 0.15), inset 0 0 10px rgba(255, 204, 0, 0.1); }
+        
+        .step-card {
+            background: linear-gradient(180deg, rgba(8, 20, 38, 0.9) 0%, rgba(5, 12, 24, 0.95) 100%);
+            border-radius: clamp(6px, 1.5cqmin, 12px);
+            position: relative;
+        }
+
+        .num-badge {
+            position: absolute;
+            top: clamp(6px, 1.5cqmin, 15px);
+            left: clamp(6px, 1.5cqmin, 15px);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-family: 'Montserrat', sans-serif;
+        }
+        .bg-badge-purple { background: #e0caff; color: #4a00e0; }
+        .bg-badge-blue { background: #cce5ff; color: #0056b3; }
+        .bg-badge-cyan { background: #ccfbfd; color: #007a87; }
+        .bg-badge-yellow { background: #fff4cc; color: #997a00; }
+
+        /* Red Slash Effect */
+        .red-slash-container { position: relative; display: inline-block; }
+        .red-slash {
+            position: absolute; top: -10%; left: 45%;
+            width: clamp(2px, 0.4cqmin, 4px); height: 120%;
+            background-color: #ff0000; transform: rotate(45deg); z-index: 10;
+            box-shadow: 0 0 5px rgba(255, 0, 0, 0.5); border-radius: 2px;
+        }
+
+        /* Target Icon */
+        .target-icon {
+            position: relative;
+            width: clamp(20px, 4cqmin, 40px); height: clamp(20px, 4cqmin, 40px);
+            border-radius: 50%;
+            border: clamp(2px, 0.4cqmin, 4px) solid #ffcc00;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .target-icon::after {
+            content: ''; width: 40%; height: 40%; background-color: #ffcc00; border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fluid Container wrapping the entire layout -->
+    <div class="fluid-container">
+        
+        <!-- Header Section -->
+        <div class="text-center w-full flex flex-col items-center justify-center h-[15%]">
+            <div class="flex flex-row items-center justify-center gap-fluid mb-2 w-full">
+                <i class="fa-solid fa-triangle-exclamation text-huge text-brand-yellow drop-shadow-[0_0_15px_rgba(255,204,0,0.4)]"></i>
+                
+                <h1 class="font-heading font-black tracking-wide text-white drop-shadow-md text-title">
+                    HOW MUCH REVENUE ARE YOU <br>
+                    <span class="text-brand-yellow">LOSING EVERY MONTH?</span>
+                </h1>
+                
+                <i class="fa-solid fa-triangle-exclamation text-huge text-brand-yellow drop-shadow-[0_0_15px_rgba(255,204,0,0.4)]"></i>
+            </div>
+            
+            <p class="font-sans font-medium tracking-wide text-subtitle">
+                Every Missed Lead, Is <span class="text-brand-cyan font-bold drop-shadow-[0_0_8px_rgba(0,229,255,0.6)]">Revenue Lost!</span>
+            </p>
+        </div>
+
+        <!-- 4 Steps Row (Forced Flex-Row on all devices to match image) -->
+        <div class="flex flex-row items-center justify-between w-full h-[35%] gap-fluid">
+            
+            <!-- Step 1 -->
+            <div class="step-card card-purple flex-1 h-full flex flex-col items-center justify-center p-fluid">
+                <div class="num-badge badge-size bg-badge-purple">01</div>
+                <div class="circle-lg rounded-full bg-brand-purple/20 border border-brand-purple/40 flex items-center justify-center mb-fluid">
+                    <i class="fa-regular fa-clock icon-lg text-white"></i>
+                </div>
+                <h3 class="font-heading font-bold text-card-h text-center text-white uppercase tracking-wider leading-snug">Late<br>Response</h3>
+            </div>
+
+            <i class="fa-solid fa-arrow-right text-brand-cyan font-bold icon-sm shrink-0"></i>
+
+            <!-- Step 2 -->
+            <div class="step-card card-blue flex-1 h-full flex flex-col items-center justify-center p-fluid">
+                <div class="num-badge badge-size bg-badge-blue">02</div>
+                <div class="circle-lg rounded-full bg-brand-blue/20 border border-brand-blue/40 flex items-center justify-center mb-fluid">
+                    <div class="red-slash-container w-full h-full flex items-center justify-center">
+                        <i class="fa-solid fa-user-group icon-lg text-white"></i>
+                        <div class="red-slash"></div>
+                    </div>
+                </div>
+                <h3 class="font-heading font-bold text-card-h text-center text-white uppercase tracking-wider leading-snug">No Follow-<br>Up</h3>
+            </div>
+
+            <i class="fa-solid fa-arrow-right text-brand-cyan font-bold icon-sm shrink-0"></i>
+
+            <!-- Step 3 -->
+            <div class="step-card card-cyan flex-1 h-full flex flex-col items-center justify-center p-fluid">
+                <div class="num-badge badge-size bg-badge-cyan">03</div>
+                <div class="circle-lg rounded-full bg-brand-cyan/20 border border-brand-cyan/40 flex items-center justify-center mb-fluid shadow-[0_0_15px_rgba(0,229,255,0.3)]">
+                    <i class="fa-regular fa-handshake icon-lg text-white"></i>
+                </div>
+                <h3 class="font-heading font-bold text-card-h text-center text-brand-cyan uppercase tracking-wider leading-snug">Competitor<br>Wins<br>The Deal</h3>
+            </div>
+
+            <i class="fa-solid fa-arrow-right text-brand-cyan font-bold icon-sm shrink-0"></i>
+
+            <!-- Step 4 -->
+            <div class="step-card card-yellow flex-1 h-full flex flex-col items-center justify-center p-fluid">
+                <div class="num-badge badge-size bg-badge-yellow">04</div>
+                <div class="circle-lg rounded-full bg-brand-yellow/20 border border-brand-yellow/40 flex items-center justify-center mb-fluid">
+                    <div class="red-slash-container w-full h-full flex items-center justify-center">
+                        <i class="fa-solid fa-user icon-lg text-white"></i>
+                        <div class="red-slash"></div>
+                    </div>
+                </div>
+                <h3 class="font-heading font-bold text-card-h text-center text-brand-yellow uppercase tracking-wider leading-snug">Lost<br>Customer<br>= Lost<br>Revenue</h3>
+            </div>
+        </div>
+
+        <!-- Middle Banner -->
+        <div class="w-full h-[12%] bg-[#081326] border border-brand-blue rounded-xl p-fluid flex flex-row items-center justify-between gap-fluid shadow-[0_0_20px_rgba(30,144,255,0.15)] my-[1%]">
+            <div class="target-icon shrink-0"></div>
+            
+            <p class="font-sans text-center flex-1 font-medium leading-relaxed tracking-wide text-banner">
+                हर <span class="text-brand-yellow font-bold uppercase">Missed Lead</span>, 
+                आपके <span class="text-brand-cyan font-bold uppercase drop-shadow-[0_0_5px_rgba(0,229,255,0.4)]">Competitor</span> के लिए 
+                एक नया <span class="text-brand-yellow font-bold uppercase">Customer</span> बन सकता है
+            </p>
+            
+            <i class="fa-solid fa-people-group text-[#a0b0c0] icon-lg shrink-0"></i>
+        </div>
+
+        <!-- Bottom 3 Cards Row (Forced Flex-Row) -->
+        <div class="flex flex-row items-center justify-between w-full h-[32%] gap-fluid">
+            
+            <!-- Bottom Card 1 -->
+            <div class="step-card card-yellow flex-[1.1] h-full flex flex-col items-center justify-center text-center p-fluid">
+                <i class="fa-solid fa-chart-line text-brand-yellow text-huge mb-fluid"></i>
+                <p class="font-sans tracking-[0.2em] text-white uppercase font-bold mb-fluid text-card-p leading-relaxed">Just 1 Missed<br>Installation / Month</p>
+                <h2 class="font-heading font-black text-brand-yellow mb-1 drop-shadow-[0_0_10px_rgba(255,204,0,0.5)] leading-none text-huge">₹1L - ₹2L+</h2>
+                <h3 class="font-heading font-bold text-brand-cyan tracking-wider text-card-h">LOST REVENUE!</h3>
+            </div>
+
+            <!-- Bottom Card 2 -->
+            <div class="step-card card-blue flex-[1.2] h-full flex flex-col justify-center gap-fluid p-fluid pl-[3%]">
+                <div class="flex items-center gap-fluid">
+                    <div class="circle-sm rounded-md bg-[#0f2142] border border-brand-blue flex items-center justify-center shrink-0 shadow-inner">
+                        <i class="fa-solid fa-chart-area text-white icon-sm"></i>
+                    </div>
+                    <p class="font-sans font-bold leading-tight text-white tracking-wide text-card-p">More Missed<br>Leads</p>
+                </div>
+                <div class="flex items-center gap-fluid">
+                    <div class="circle-sm rounded-md bg-[#0f2142] border border-brand-blue flex items-center justify-center shrink-0 shadow-inner">
+                        <i class="fa-solid fa-user text-brand-blue icon-sm"></i>
+                    </div>
+                    <p class="font-sans font-bold leading-tight text-white tracking-wide text-card-p">More Lost<br>Customers</p>
+                </div>
+                <div class="flex items-center gap-fluid">
+                    <div class="circle-sm rounded-md bg-[#0f2142] border border-brand-blue flex items-center justify-center shrink-0 shadow-inner">
+                        <i class="fa-solid fa-indian-rupee-sign text-brand-yellow icon-sm"></i>
+                    </div>
+                    <p class="font-sans font-bold leading-tight text-white tracking-wide text-card-p">More Revenue<br>For Competitors</p>
+                </div>
+            </div>
+
+            <!-- Bottom Card 3 -->
+            <div class="step-card card-cyan flex-1 h-full flex flex-col items-center justify-center text-center p-fluid">
+                <p class="font-heading font-bold tracking-widest text-white uppercase mb-2 text-card-p">Don't Lose More</p>
+                <h2 class="font-heading font-black text-brand-yellow mb-2 drop-shadow-[0_0_12px_rgba(255,204,0,0.6)] tracking-tight text-huge">REVENUE</h2>
+                <p class="font-heading font-bold tracking-widest text-white uppercase text-card-p">Every Month!</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
